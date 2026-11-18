@@ -1,0 +1,12 @@
+services:
+  catastro:
+    inspire_wfs_parcel: "http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx"
+    ovc_consulta_dnprc: "https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCallejero.asmx/Consulta_DNPRC"
+    ovc_consulta_dnprc_json: "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC"
+  ign_cnig:
+    wcs_mdt: "https://servicios.idee.es/wcs-inspire/mdt"
+    wms_mdt: "https://servicios.idee.es/wms-inspire/mdt"
+    wfs_transport: "https://servicios.idee.es/wfs-inspire/transportes"
+    wms_pnoa: "https://www.ign.es/wms-inspire/pnoa-ma"
+  osm:
+    overpass_api: "https://overpass-api.de/api/interpreter"

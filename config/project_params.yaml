@@ -1,0 +1,22 @@
+project:
+  name: "FV_DANI"
+  cadastral_reference: "12114A002001050000QP"
+  crs_metric: "EPSG:25830"
+  crs_web: "EPSG:4326"
+
+technical_thresholds:
+  max_optimal_slope_pct: 12.0
+  max_acceptable_slope_pct: 15.0
+  steep_slope_exclusion_pct: 20.0
+  min_viable_net_area_ha: 0.8
+  optimal_net_area_ha: 1.5
+  max_access_road_distance_m: 1000.0
+  default_setback_boundaries_m: 5.0
+  default_setback_roads_m: 10.0
+
+financial_defaults:
+  lifetime_years: 30
+  wacc_nominal: 0.075
+  ppa_duration_years: 10
+  ivpee_tax_rate: 0.07
+  corporate_tax_rate: 0.25

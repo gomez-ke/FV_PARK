@@ -1,0 +1,46 @@
+# =============================================================================
+# 1. Entornos virtuales y paquetes de Python
+# =============================================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# =============================================================================
+# 2. Cachés de herramientas de test y calidad (pytest, ruff, mypy)
+# =============================================================================
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# =============================================================================
+# 3. Datos geoespaciales pesados (se descargan/regeneran automáticamente)
+# =============================================================================
+# Ignoramos mapas pesados (.tif, .gml, .gpkg, .shp, etc.) para no saturar Git,
+# pero permitimos guardar resúmenes ligeros (.json) y las carpetas vacías (.gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/*.json
+
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/*.json
+
+# =============================================================================
+# 4. Variables de entorno, secretos y archivos temporales del sistema
+# =============================================================================
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*~

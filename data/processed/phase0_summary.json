@@ -1,0 +1,148 @@
+{
+  "phase": "SPEC-00-bootstrap-catastro",
+  "harness_audit": {
+    "agents_md_exists": true,
+    "memory_md_exists": true,
+    "memory_md_line_count": 28,
+    "cadastral_reference": "12114A002001050000QP",
+    "crs_metric": "EPSG:25830",
+    "crs_web": "EPSG:4326",
+    "required_dirs_exist": true
+  },
+  "parcel": {
+    "cadastral_reference_20": "12114A002001050000QP",
+    "cadastral_reference_14": "12114A00200105",
+    "autonomous_community": "Comunitat Valenciana",
+    "province_name": "CASTELLÓN",
+    "province_code": "12",
+    "municipality_name": "TORAS",
+    "municipality_catastro_code": "114",
+    "municipality_ine_code": "12114",
+    "polygon_number": "002",
+    "parcel_number": "00105",
+    "paraje_name": "LLANO",
+    "land_class": "Rústico",
+    "main_use": "Agrario",
+    "cadastral_area_m2": 6855.0,
+    "cadastral_area_ha": 0.6855,
+    "geometric_area_m2": 6854.64,
+    "geometric_area_ha": 0.685464,
+    "area_discrepancy_pct": -0.0053,
+    "perimeter_m": 536.13,
+    "centroid_epsg25830_x": 698112.93,
+    "centroid_epsg25830_y": 4424304.505,
+    "centroid_epsg4326_lon": -0.68103,
+    "centroid_epsg4326_lat": 39.945692,
+    "bbox_epsg25830": [
+      698007.24,
+      4424234.63,
+      698228.31,
+      4424371.12
+    ],
+    "subparcels": [
+      {
+        "subparcel_code": "a",
+        "crop_code": "F-",
+        "crop_description": "FRUTALES SECANO",
+        "productive_intensity": 0,
+        "area_m2": 5433.0,
+        "area_ha": 0.5433
+      },
+      {
+        "subparcel_code": "b",
+        "crop_code": "MM",
+        "crop_description": "PINAR MADERABLE",
+        "productive_intensity": 0,
+        "area_m2": 1402.0,
+        "area_ha": 0.1402
+      }
+    ],
+    "raw_ovc_json_path": "data/raw/catastro/ovc_dnprc_12114A002001050000QP.json",
+    "raw_wfs_gml_path": "data/raw/catastro/wfs_parcel_12114A00200105.gml",
+    "processed_geojson_path": "data/processed/parcel_12114A002001050000QP_epsg25830.geojson"
+  },
+  "topography": {
+    "crs": "EPSG:25830",
+    "mdt_source": "IGN WCS INSPIRE (Elevacion25830_5)",
+    "mdt_resolution_m": 5.0,
+    "pixel_count_inside_parcel": 272,
+    "elevation_min_m": 915.78,
+    "elevation_max_m": 918.34,
+    "elevation_mean_m": 917.02,
+    "elevation_range_m": 2.56,
+    "slope_mean_pct": 5.17,
+    "slope_median_pct": 5.11,
+    "slope_p90_pct": 9.71,
+    "slope_max_pct": 14.5,
+    "slope_mean_deg": 2.96,
+    "area_pct_slope_lt_12": 98.16,
+    "area_pct_slope_12_to_15": 1.84,
+    "area_pct_slope_15_to_20": 0.0,
+    "area_pct_slope_gt_20": 0.0,
+    "usable_area_slope_le_20_ha": 0.6855,
+    "dominant_aspect_deg": 155.2,
+    "dominant_aspect_cardinal": "SE",
+    "raw_mdt_tif_path": "data/raw/ign/mdt_12114A00200105_epsg25830.tif"
+  },
+  "access_and_adjacency": {
+    "crs": "EPSG:25830",
+    "search_buffer_neighbors_m": 100.0,
+    "search_buffer_roads_m": 1000.0,
+    "adjacent_parcels_touching_count": 8,
+    "nearby_parcels_100m_count": 26,
+    "adjacent_parcel_references": [
+      "12114A00200104",
+      "12114A00200106",
+      "12114A00200409",
+      "12114A00200411",
+      "12114A00209019",
+      "12140A03200085",
+      "12140A03200086",
+      "12140A03200087"
+    ],
+    "roads_found_count": 45,
+    "min_access_distance_m": 3.82,
+    "direct_road_access": false,
+    "nearest_road_type": "tertiary",
+    "nearest_road_name": "Carretera de la Estación",
+    "nearest_point_on_parcel_epsg25830": [
+      698009.953,
+      4424259.577
+    ],
+    "nearest_point_on_road_epsg25830": [
+      698006.158,
+      4424259.99
+    ],
+    "neighbors_geojson_path": "data/processed/neighbors_12114A00200105_epsg25830.geojson",
+    "roads_geojson_path": "data/processed/roads_12114A00200105_epsg25830.geojson"
+  },
+  "gate0": {
+    "overall_verdict": "NO_GO",
+    "criteria": [
+      {
+        "criterion_name": "Superficie Útil (pendiente <= 20%)",
+        "verdict": "NO_GO",
+        "measured_value": "0.6855 ha (bruta: 0.6855 ha / 6854.6 m²)",
+        "threshold_reference": "Óptimo >= 1.50 ha | Condicionado 0.80-1.50 ha | No-Go < 0.80 ha",
+        "justification": "Superficie útil con pendiente <=20% (0.6855 ha, de 0.6855 ha geométricas totales) es inferior al umbral mínimo viable de 0.80 ha establecido en project_params.yaml. Para alcanzar escala comercial requeriría agrupación con parcelas colindantes."
+      },
+      {
+        "criterion_name": "Topografía y Pendiente (MDT05 IGN)",
+        "verdict": "GO",
+        "measured_value": "Pendiente media 5.17% (2.96°), <15%: 100.00%, Orientación: SE (155.2°)",
+        "threshold_reference": "Óptimo <= 12.0% y >=70% bajo 15.0% | Condicionado 12.0%-20.0% | No-Go > 20.0%",
+        "justification": "Relieve suave y favorable: pendiente media 5.17% (<= 12.0%), con 100.00% de la parcela por debajo del 15.0% de pendiente y orientación SE (155.2°)."
+      },
+      {
+        "criterion_name": "Acceso Viario y Logística de Obra",
+        "verdict": "GO",
+        "measured_value": "3.82 m hasta tertiary (Carretera de la Estación) (acceso directo: No)",
+        "threshold_reference": "Óptimo <= 100 m | Condicionado 100-1000 m | No-Go > 1000 m",
+        "justification": "Acceso viario excelente: camino/vía más cercano (tertiary (Carretera de la Estación)) a 3.82 m (<= 100 m) del linde de la parcela."
+      }
+    ],
+    "recommended_structure_preliminary": "Estructura fija inclinada orientada al Sur (mayor densidad de potencia MWp/ha en parcela compacta)",
+    "summary_explanation": "Veredicto Global Gate 0: NO_GO. 1) Superficie: NO_GO (0.6855 ha útiles con pendiente <=20% frente al mínimo de 0.80 ha). 2) Topografía: GO (pendiente media 5.17%, 100.0% del terreno <15%, orientación SE). 3) Accesos: GO (vial 'tertiary (Carretera de la Estación)' a 3.82 m; 8 parcelas colindantes). Nota formativa SDD: Aunque la parcela individual (0.6855 ha) no alcanza por sí sola el umbral mínimo de 0.80 ha para utility-scale aislado, presenta buenas condiciones de pendiente (5.17%) y acceso viario inmediato (3.82 m), por lo que en las siguientes fases se continúa el análisis técnico-económico como caso de estudio (o asumiendo agrupación con alguna de las 8 parcelas vecinas colindantes)."
+  },
+  "interactive_map_html_path": "reports/maps/00_catastro_topografia.html"
+}
