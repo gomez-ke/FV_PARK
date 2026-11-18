@@ -10,3 +10,4 @@ Activar al cierre de cada especificación (`SPEC-XX`) por parte del agente `revi
 1. Que `MEMORY.md` tiene $\le 50$ líneas.
 2. Que todos los requisitos funcionales (`RF-XX`) de la Spec activa tienen su test de aceptación pasando en `pytest`.
 3. Que todos los datos numéricos provienen de archivos verificados en `data/processed/`.
+4. Que existe el informe resumen didáctico de la fase en `reports/0X_informe_faseX.md` con lenguaje claro y trazabilidad exacta a `data/processed/`.

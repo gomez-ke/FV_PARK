@@ -1,28 +1,22 @@
 # MEMORY.md — Memoria Activa a Corto Plazo (Máx. 50 líneas)
 
 ## 1. Estado Actual del Proyecto
-- **Fase completada:** Fase 0 (`SPEC-00-bootstrap-catastro`) — 14/14 tests `pytest` en verde.
-- **Siguiente paso:** Fase 1 (`SPEC-01-urban-ambiental`) — Filtro urbanístico y ambiental en Comunitat Valenciana (IDEV/GVA + MITECO).
+- **Fases completadas:** Fase 0 (`SPEC-00`) y Fase 1 (`SPEC-01-urban-ambiental`) — 49/49 tests `pytest` en verde.
+- **Siguiente paso:** Decisión del usuario sobre Fase 2 (`SPEC-02`): analizar escenario didáctico hipotético / agrupación con colindantes (`SNU-C` / terrenos agrarios) dado el `NO_GO` legal de Fase 1.
 
-## 2. Ficha Verificada de la Parcela (`12114A002001050000QP`)
-- **Ubicación oficial:** Municipio **TORÁS** (INE `12114`), Provincia **CASTELLÓN**, **Comunitat Valenciana**.
-- **Polígono / Parcela / Paraje:** Polígono `002`, Parcela `00105`, Paraje `LLANO` (colinda al norte/oeste con TM de Barracas `12140`).
-- **Centroide:** `EPSG:25830` (`X=698112.93`, `Y=4424304.51`) | `EPSG:4326` (`Lon=-0.681030°`, `Lat=39.945692°`).
-- **Superficie verificada:** Catastral `6.855,00 m²` (`0,6855 ha`) vs. Geométrica `6.854,64 m²` (`0,6855 ha`, discrepancia `-0,005 %`).
-- **Usos/Subparcelas OVC:** Rústico Agrario — Subparcela `a`: Frutales secano (`5.433 m²`), Subparcela `b`: Pinar maderable (`1.402 m²`), Construcción agraria (`20 m²`).
+## 2. Ficha Base Verificada de la Parcela (`12114A002001050000QP`)
+- **Ubicación:** **Torás** (INE `12114`), **Castellón**, **Comunitat Valenciana** (`EPSG:25830`: `X=698112.93`, `Y=4424304.51`).
+- **Superficie / Relieve / Acceso (Fase 0):** `6.854,64 m²` (`0,6855 ha`; frutales `5.433 m²`, pinar `1.402 m²`); pendiente media `5,17 %` (`SE` `155,2°`); `Carretera de la Estación` a `3,82 m`.
 
-## 3. Topografía (MDT05 IGN) y Accesos Viarios (`EPSG:25830`)
-- **Altitud:** Media `917,02 m` (rango `915,78 m` a `918,34 m`, desnivel total `2,56 m`).
-- **Pendiente:** Media `5,17 %` (`2,96°`), P90 `9,71 %`, Máxima `14,50 %` (`98,16 %` del área `< 12 %`, `100 %` `< 15 %`).
-- **Orientación dominante (Aspect):** `155,20°` (**Sur-Sureste — SE**, óptima).
-- **Acceso viario:** Colindancia directa (`3,82 m` al eje) por el oeste con la **Carretera de la Estación (`CV-2395`)**; `Cañada de Benabal` a `69,07 m`.
-- **Colindantes:** 8 parcelas tocan linde (`12114A00200104`, `106`, `409`, `411`, vía `9019` en Torás; `12140A03200085`, `86`, `87` en Barracas).
+## 3. Veredicto Gate 1 y Hallazgos Verificados (Fase 1 — `EPSG:25830`)
+- **Veredicto Global Gate 1:** **`NO_GO`** (`hard_exclusion_area_m2 = 6.854,64 m²` / `100 %`; `net_free_area_m2 = 0,00 m²`).
+- **Urbanismo (`0702_Planeamiento`):** Torás (`71,29 %`, `4.886,73 m²`) clasifica **`SNU-P`** (`ZRP-NA-MU` protección forestal + `ZRP-CR`); ajuste de borde con PGOU Viver (`28,71 %` `SNU-C` `ZRC-FO`).
+- **Forestal (Estatal + GVA):** `ms:IVM.Montes` (PGOU Torás) cubre **`100 %` (`6.854,64 m²`)**; `MFE25` (`1.391,79 m²`, *superficies arboladas quemadas*) y `MFE50` (`1.394,32 m²`, *Pinus halepensis*) coinciden con subparcela `b`.
+- **Sensibilidad MITECO:** Peor `GRAY_INDEX = 0` (*Máxima*) en cuadrante NE por `ind_15_cam_sant` (`35,69 %`, `2.446,72 m²`) + `ind_4_zpa` (`100 %`).
+- **Biodiversidad / Agua / Vías Pecuarias:** `RN2000` **LIC/ZEC `Alt Palància`** a **`8,07 m`** (`0,0 m²` solape); SNCZI y PATRICOVA **`0,0 m²`**; **`Cañada de Benabal`** verificada (eje `70,33 m`, banda `32,84 m`, `0,0 m²` solape).
+- **EIA (Ley 21/2013 + RD 445/2023):** `EXENTA_UMBRAL_ESTATAL` (`< 5 ha`), con `annex_iii_sensitivity_triggered = True`.
 
-## 4. Dictamen Gate 0 y Hallazgos Clave para Fase 1
-- **Topografía y Acceso:** `GO` sobresaliente (llana, orientada al SE y pegada a carretera asfaltada).
-- **Superficie individual:** `0,6855 ha` (`< 0,80 ha` umbral utility-scale estándar -> planta pequeña `~300-400 kWp` o agrupación con vecinas).
-- **Puntos críticos para Fase 1:** Vigilar subparcela `b` (`Pinar maderable` -> posible PATFOR forestal en GVA) y cercanía a `Cañada de Benabal` (Vía Pecuaria).
-
-## 5. Artefactos Activos Verificados
-- Resumen JSON: `data/processed/phase0_summary.json` | Mapa web: `reports/maps/00_catastro_topografia.html`.
-- Capas GeoJSON (`EPSG:25830`): `data/processed/parcel_12114A002001050000QP_epsg25830.geojson`, `neighbors_...`, `roads_...`.
+## 4. Artefactos Activos de Fase 1
+- Resúmenes JSON: `data/processed/phase1_summary.json` (y `phase0_summary.json`), manifiesto `data/raw/phase1/manifest_phase1.json` (54 hashes).
+- Informes y Mapas: `reports/01_informe_fase1.md` (`00_informe_fase0.md`), `reports/maps/01_afecciones_ambientales.html`.
+- GeoJSON (`EPSG:25830`): `phase1_exclusion_zones_epsg25830.geojson`, `phase1_net_buildable_epsg25830.geojson`.

@@ -5,6 +5,7 @@ Este repositorio implementa un estudio de viabilidad integral para un parque sol
 ## 1. Propósito Didáctico y Tono de Comunicación
 - **Objetivo formativo:** El usuario utiliza este proyecto para aprender ingeniería de desarrollo solar fotovoltaico y desarrollo asistido por IA.
 - **Explicaciones claras:** Todo documento, informe o respuesta al usuario debe explicar los conceptos técnicos (GIS, normativa, energía, finanzas, SDD) en lenguaje sencillo, evitando jerga sin explicar.
+- **Informe didáctico obligatorio por fase:** Al finalizar y validar cada fase (`Fase 0`, `Fase 1`, `Fase 2`, `Fase 3`, etc.), es obligatorio redactar un informe resumen legible para humanos en `reports/` (`00_informe_fase0.md`, `01_informe_fase1.md`, `02_informe_fase2.md`, `03_informe_fase3.md`...) que recopile todos los resultados verificados de esa fase, explique los conceptos técnicos aplicados y resuma el veredicto del *Gate* correspondiente. Toda `SPEC-XX` futura deberá incluir este entregable como requisito funcional explícito.
 
 ## 2. Política de Cero Invención (Zero-Hallucination)
 - **Prohibido inventar datos físicos o legales:** Ningún agente puede asumir municipio, provincia, comunidad autónoma, superficie, pendiente, distancia a subestaciones o clasificación del suelo sin haber ejecutado antes una consulta programática a la fuente oficial correspondiente (Catastro INSPIRE/OVC, IGN/CNIG, MITECO, IDEs autonómicas, PVGIS).

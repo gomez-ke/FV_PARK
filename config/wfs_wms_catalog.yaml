@@ -10,3 +10,69 @@ services:
     wms_pnoa: "https://www.ign.es/wms-inspire/pnoa-ma"
   osm:
     overpass_api: "https://overpass-api.de/api/interpreter"
+    map_api: "https://api.openstreetmap.org/api/0.6/map.json"
+  miteco:
+    geoserver_wfs: "https://gis.miteco.gob.es/geoserver/wfs"
+    wms_sensibilidad_ftv_clasif: "https://gis.miteco.gob.es/geoserver/evaluacionambiental/ea_clasificacion_energia_fotovoltaica/wms"
+    wms_sensibilidad_ftv_clasif_layer: "ea_clasificacion_energia_fotovoltaica"
+    wms_sensibilidad_ftv_indice: "https://gis.miteco.gob.es/geoserver/evaluacionambiental/ea_energia_fotovoltaica/wms"
+    wms_sensibilidad_ftv_indice_layer: "ea_energia_fotovoltaica"
+    layers_wfs:
+      ea_excl_ftv: "evaluacionambiental:ea_indicador_excl_ftv"
+      ea_pond_ftv: "evaluacionambiental:ea_indicador_pond_ftv"
+      dph_estimado: "agua:DPH_Estimado"
+      dph_deslindado: "agua:DPH_Deslindado"
+      snczi_q10: "agua:Zi_laminas_q10"
+      snczi_q100: "agua:Zi_laminas_q100"
+      snczi_q500: "agua:Zi_laminas_q500"
+      snczi_zfp: "agua:ZI_Laminas_ZFP"
+      rios_mdt100: "agua:rios_mdt100"
+  iepnb_miteco:
+    geoserver_wfs: "https://iepnb.gob.es/geoserver/wfs"
+    layers_wfs:
+      red_natura_2000: "RN2000:rn2000_2024"
+      enp: "ENP:enp_2024"
+      vias_pecuarias: "vias_pecuarias:rgvp_2024"
+      propiedad_montes: "propiedad_montes:propiedad_montes_2025"
+      ibas: "espacios_protegidos:ibas"
+      mfe25_uso: "mfe25:mfe25_uso"
+  gva_icv:
+    wfs_infraestructura_verde: "https://terramapas.icv.gva.es/0701_InfraestructuraVerde"
+    wfs_planeamiento: "https://terramapas.icv.gva.es/0702_Planeamiento"
+    wfs_patfor: "https://terramapas.icv.gva.es/0506_PATFOR"
+    rest_forestal: "https://carto.icv.gva.es/arcgis/rest/services/tm_medio_ambiente/forestal/MapServer"
+    rest_espacios_protegidos: "https://carto.icv.gva.es/arcgis/rest/services/tm_medio_ambiente/espacios_protegidos/MapServer"
+    rest_ordenacion_territorial: "https://carto.icv.gva.es/arcgis/rest/services/tm_infraestructuras/ordenacion_territorial/MapServer"
+    layers_iv_wfs:
+      montes: "ms:IVM.Montes"
+      montes_catalogados: "ms:IVR.Montes"
+      patfor_estrategico: "ms:IVR.TFEPATFOR"
+      agricolas: "ms:IVM.Agricolas"
+      urbano: "ms:IVM.Urbano"
+      planeamiento: "ms:IVM.Planeamiento"
+      rn2000: "ms:IVM.RN2000"
+      enp: "ms:IVM.ENP"
+      inundacion: "ms:IVR.Inundacion"
+      humedales: "ms:IVM.Humedales"
+      paisaje: "ms:IVM.PaisajePol"
+      cultural: "ms:IVM.CulturalPol"
+      bic_entornos: "ms:IVR.Cultura.BIC.Entornos"
+      conectores: "ms:IVM.ConectoresPol"
+      corredores: "ms:IVR.CorredoresTerritoriales"
+    layers_plan_wfs:
+      clasificacion: "ms:Planeamiento.Clasificacion"
+      zonificacion: "ms:Planeamiento.Zonificacion"
+    layers_rest_forestal:
+      vias_pecuarias_id: 9
+      masas_forestales_id: 49
+      montes_conselleria_id: 25
+      mfe50_id: 41
+    layers_rest_ot:
+      patricova_peligrosidad_1_id: 4
+      patricova_peligrosidad_2_id: 5
+      patricova_peligrosidad_3_id: 6
+      patricova_peligrosidad_4_id: 7
+      patricova_peligrosidad_5_id: 8
+      patricova_peligrosidad_6_id: 9
+      patricova_geomorfologica_id: 10
+      patricova_cauces_id: 3
