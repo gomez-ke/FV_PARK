@@ -1,0 +1,591 @@
+{
+  "latitude_deg": 39.945692,
+  "longitude_deg": -0.68103,
+  "elevation_pvgis_m": 915.0,
+  "radiation_db": "PVGIS-SARAH3",
+  "fixed_optimal": {
+    "config_id": "fixed_optimal",
+    "mounting_type": "fixed",
+    "radiation_db": "PVGIS-SARAH3",
+    "slope_deg": 38.0,
+    "azimuth_deg": -4.0,
+    "e_y_kwh_kwp": 1603.26,
+    "h_i_y_kwh_m2": 2049.77,
+    "sd_y_kwh_kwp": 58.0,
+    "loss_aoi_pct": -2.62,
+    "loss_spectral_pct": 0.65,
+    "loss_temp_irrad_pct": -7.21,
+    "loss_total_pct": -21.78,
+    "monthly": [
+      {
+        "month": 1,
+        "e_m_kwh_kwp": 121.37,
+        "h_i_m_kwh_m2": 145.68,
+        "sd_m_kwh_kwp": 17.06
+      },
+      {
+        "month": 2,
+        "e_m_kwh_kwp": 118.65,
+        "h_i_m_kwh_m2": 144.6,
+        "sd_m_kwh_kwp": 16.73
+      },
+      {
+        "month": 3,
+        "e_m_kwh_kwp": 137.48,
+        "h_i_m_kwh_m2": 171.27,
+        "sd_m_kwh_kwp": 21.76
+      },
+      {
+        "month": 4,
+        "e_m_kwh_kwp": 135.83,
+        "h_i_m_kwh_m2": 173.08,
+        "sd_m_kwh_kwp": 16.43
+      },
+      {
+        "month": 5,
+        "e_m_kwh_kwp": 147.02,
+        "h_i_m_kwh_m2": 191.12,
+        "sd_m_kwh_kwp": 12.89
+      },
+      {
+        "month": 6,
+        "e_m_kwh_kwp": 148.49,
+        "h_i_m_kwh_m2": 198.0,
+        "sd_m_kwh_kwp": 9.0
+      },
+      {
+        "month": 7,
+        "e_m_kwh_kwp": 158.6,
+        "h_i_m_kwh_m2": 214.49,
+        "sd_m_kwh_kwp": 6.46
+      },
+      {
+        "month": 8,
+        "e_m_kwh_kwp": 151.62,
+        "h_i_m_kwh_m2": 203.23,
+        "sd_m_kwh_kwp": 8.92
+      },
+      {
+        "month": 9,
+        "e_m_kwh_kwp": 132.05,
+        "h_i_m_kwh_m2": 173.05,
+        "sd_m_kwh_kwp": 8.65
+      },
+      {
+        "month": 10,
+        "e_m_kwh_kwp": 127.06,
+        "h_i_m_kwh_m2": 161.82,
+        "sd_m_kwh_kwp": 13.98
+      },
+      {
+        "month": 11,
+        "e_m_kwh_kwp": 111.7,
+        "h_i_m_kwh_m2": 136.73,
+        "sd_m_kwh_kwp": 16.28
+      },
+      {
+        "month": 12,
+        "e_m_kwh_kwp": 113.38,
+        "h_i_m_kwh_m2": 136.7,
+        "sd_m_kwh_kwp": 11.46
+      }
+    ]
+  },
+  "fixed_design": {
+    "config_id": "fixed_design",
+    "mounting_type": "fixed",
+    "radiation_db": "PVGIS-SARAH3",
+    "slope_deg": 28.0,
+    "azimuth_deg": 0.0,
+    "e_y_kwh_kwp": 1582.93,
+    "h_i_y_kwh_m2": 2026.72,
+    "sd_y_kwh_kwp": 55.36,
+    "loss_aoi_pct": -2.73,
+    "loss_spectral_pct": 0.62,
+    "loss_temp_irrad_pct": -7.2,
+    "loss_total_pct": -21.9,
+    "monthly": [
+      {
+        "month": 1,
+        "e_m_kwh_kwp": 110.44,
+        "h_i_m_kwh_m2": 132.52,
+        "sd_m_kwh_kwp": 15.2
+      },
+      {
+        "month": 2,
+        "e_m_kwh_kwp": 111.55,
+        "h_i_m_kwh_m2": 135.8,
+        "sd_m_kwh_kwp": 15.27
+      },
+      {
+        "month": 3,
+        "e_m_kwh_kwp": 134.26,
+        "h_i_m_kwh_m2": 167.1,
+        "sd_m_kwh_kwp": 20.86
+      },
+      {
+        "month": 4,
+        "e_m_kwh_kwp": 137.41,
+        "h_i_m_kwh_m2": 174.88,
+        "sd_m_kwh_kwp": 16.45
+      },
+      {
+        "month": 5,
+        "e_m_kwh_kwp": 152.99,
+        "h_i_m_kwh_m2": 198.73,
+        "sd_m_kwh_kwp": 13.62
+      },
+      {
+        "month": 6,
+        "e_m_kwh_kwp": 156.71,
+        "h_i_m_kwh_m2": 208.92,
+        "sd_m_kwh_kwp": 9.57
+      },
+      {
+        "month": 7,
+        "e_m_kwh_kwp": 166.59,
+        "h_i_m_kwh_m2": 225.36,
+        "sd_m_kwh_kwp": 6.9
+      },
+      {
+        "month": 8,
+        "e_m_kwh_kwp": 155.39,
+        "h_i_m_kwh_m2": 208.14,
+        "sd_m_kwh_kwp": 9.05
+      },
+      {
+        "month": 9,
+        "e_m_kwh_kwp": 130.83,
+        "h_i_m_kwh_m2": 171.24,
+        "sd_m_kwh_kwp": 8.49
+      },
+      {
+        "month": 10,
+        "e_m_kwh_kwp": 121.4,
+        "h_i_m_kwh_m2": 154.48,
+        "sd_m_kwh_kwp": 12.85
+      },
+      {
+        "month": 11,
+        "e_m_kwh_kwp": 102.99,
+        "h_i_m_kwh_m2": 126.07,
+        "sd_m_kwh_kwp": 14.55
+      },
+      {
+        "month": 12,
+        "e_m_kwh_kwp": 102.37,
+        "h_i_m_kwh_m2": 123.48,
+        "sd_m_kwh_kwp": 10.05
+      }
+    ]
+  },
+  "tracker_1axis": {
+    "config_id": "tracker_1axis",
+    "mounting_type": "inclined_axis",
+    "radiation_db": "PVGIS-SARAH3",
+    "slope_deg": 0.0,
+    "azimuth_deg": null,
+    "e_y_kwh_kwp": 1919.42,
+    "h_i_y_kwh_m2": 2429.15,
+    "sd_y_kwh_kwp": 68.9,
+    "loss_aoi_pct": -1.71,
+    "loss_spectral_pct": 0.53,
+    "loss_temp_irrad_pct": -7.02,
+    "loss_total_pct": -20.98,
+    "monthly": [
+      {
+        "month": 1,
+        "e_m_kwh_kwp": 106.06,
+        "h_i_m_kwh_m2": 125.35,
+        "sd_m_kwh_kwp": 14.68
+      },
+      {
+        "month": 2,
+        "e_m_kwh_kwp": 118.1,
+        "h_i_m_kwh_m2": 141.05,
+        "sd_m_kwh_kwp": 16.64
+      },
+      {
+        "month": 3,
+        "e_m_kwh_kwp": 157.25,
+        "h_i_m_kwh_m2": 191.84,
+        "sd_m_kwh_kwp": 26.43
+      },
+      {
+        "month": 4,
+        "e_m_kwh_kwp": 175.75,
+        "h_i_m_kwh_m2": 219.87,
+        "sd_m_kwh_kwp": 22.55
+      },
+      {
+        "month": 5,
+        "e_m_kwh_kwp": 209.53,
+        "h_i_m_kwh_m2": 268.0,
+        "sd_m_kwh_kwp": 21.98
+      },
+      {
+        "month": 6,
+        "e_m_kwh_kwp": 220.81,
+        "h_i_m_kwh_m2": 290.04,
+        "sd_m_kwh_kwp": 14.71
+      },
+      {
+        "month": 7,
+        "e_m_kwh_kwp": 233.62,
+        "h_i_m_kwh_m2": 311.52,
+        "sd_m_kwh_kwp": 13.19
+      },
+      {
+        "month": 8,
+        "e_m_kwh_kwp": 208.06,
+        "h_i_m_kwh_m2": 274.2,
+        "sd_m_kwh_kwp": 14.62
+      },
+      {
+        "month": 9,
+        "e_m_kwh_kwp": 159.23,
+        "h_i_m_kwh_m2": 204.45,
+        "sd_m_kwh_kwp": 11.06
+      },
+      {
+        "month": 10,
+        "e_m_kwh_kwp": 133.16,
+        "h_i_m_kwh_m2": 166.05,
+        "sd_m_kwh_kwp": 15.0
+      },
+      {
+        "month": 11,
+        "e_m_kwh_kwp": 102.45,
+        "h_i_m_kwh_m2": 123.21,
+        "sd_m_kwh_kwp": 14.18
+      },
+      {
+        "month": 12,
+        "e_m_kwh_kwp": 95.4,
+        "h_i_m_kwh_m2": 113.56,
+        "sd_m_kwh_kwp": 9.33
+      }
+    ]
+  },
+  "mrcalc_ghi": {
+    "variable_name": "GHI",
+    "years_count": 19,
+    "start_year": 2005,
+    "end_year": 2023,
+    "mean_kwh_m2_yr": 1723.6715789473683,
+    "std_kwh_m2_yr": 51.62294798323256,
+    "std_pct": 2.9949410672976495,
+    "min_kwh_m2_yr": 1634.47,
+    "max_kwh_m2_yr": 1822.44
+  },
+  "mrcalc_gii_opt": {
+    "variable_name": "GII_opt",
+    "years_count": 19,
+    "start_year": 2005,
+    "end_year": 2023,
+    "mean_kwh_m2_yr": 2047.7394736842111,
+    "std_kwh_m2_yr": 75.39774616979865,
+    "std_pct": 3.681998962209096,
+    "min_kwh_m2_yr": 1941.76,
+    "max_kwh_m2_yr": 2185.09
+  },
+  "mrcalc_gii_design": {
+    "variable_name": "GII_design",
+    "years_count": 19,
+    "start_year": 2005,
+    "end_year": 2023,
+    "mean_kwh_m2_yr": 2026.7210526315791,
+    "std_kwh_m2_yr": 71.81466198909655,
+    "std_pct": 3.543391523754559,
+    "min_kwh_m2_yr": 1921.0900000000001,
+    "max_kwh_m2_yr": 2159.52
+  },
+  "mrcalc_dni": {
+    "variable_name": "DNI",
+    "years_count": 19,
+    "start_year": 2005,
+    "end_year": 2023,
+    "mean_kwh_m2_yr": 2026.61,
+    "std_kwh_m2_yr": 107.81121643358303,
+    "std_pct": 5.319781133695336,
+    "min_kwh_m2_yr": 1855.93,
+    "max_kwh_m2_yr": 2240.99
+  },
+  "horizon_points_count": 49,
+  "horizon_max_deg": 5.0,
+  "horizon_mean_deg": 2.330612244897959,
+  "horizon_profile": [
+    {
+      "azimuth_deg": -180.0,
+      "horizon_height_deg": 4.2
+    },
+    {
+      "azimuth_deg": -172.5,
+      "horizon_height_deg": 4.6
+    },
+    {
+      "azimuth_deg": -165.0,
+      "horizon_height_deg": 4.2
+    },
+    {
+      "azimuth_deg": -157.5,
+      "horizon_height_deg": 3.8
+    },
+    {
+      "azimuth_deg": -150.0,
+      "horizon_height_deg": 3.4
+    },
+    {
+      "azimuth_deg": -142.5,
+      "horizon_height_deg": 3.8
+    },
+    {
+      "azimuth_deg": -135.0,
+      "horizon_height_deg": 3.4
+    },
+    {
+      "azimuth_deg": -127.5,
+      "horizon_height_deg": 1.9
+    },
+    {
+      "azimuth_deg": -120.0,
+      "horizon_height_deg": 1.1
+    },
+    {
+      "azimuth_deg": -112.5,
+      "horizon_height_deg": 0.8
+    },
+    {
+      "azimuth_deg": -105.0,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -97.5,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -90.0,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -82.5,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -75.0,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -67.5,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -60.0,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -52.5,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -45.0,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -37.5,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -30.0,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -22.5,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -15.0,
+      "horizon_height_deg": 0.0
+    },
+    {
+      "azimuth_deg": -7.5,
+      "horizon_height_deg": 0.4
+    },
+    {
+      "azimuth_deg": 0.0,
+      "horizon_height_deg": 0.4
+    },
+    {
+      "azimuth_deg": 7.5,
+      "horizon_height_deg": 0.8
+    },
+    {
+      "azimuth_deg": 15.0,
+      "horizon_height_deg": 0.8
+    },
+    {
+      "azimuth_deg": 22.5,
+      "horizon_height_deg": 1.5
+    },
+    {
+      "azimuth_deg": 30.0,
+      "horizon_height_deg": 1.9
+    },
+    {
+      "azimuth_deg": 37.5,
+      "horizon_height_deg": 1.9
+    },
+    {
+      "azimuth_deg": 45.0,
+      "horizon_height_deg": 1.5
+    },
+    {
+      "azimuth_deg": 52.5,
+      "horizon_height_deg": 2.7
+    },
+    {
+      "azimuth_deg": 60.0,
+      "horizon_height_deg": 3.1
+    },
+    {
+      "azimuth_deg": 67.5,
+      "horizon_height_deg": 3.8
+    },
+    {
+      "azimuth_deg": 75.0,
+      "horizon_height_deg": 3.4
+    },
+    {
+      "azimuth_deg": 82.5,
+      "horizon_height_deg": 3.8
+    },
+    {
+      "azimuth_deg": 90.0,
+      "horizon_height_deg": 4.2
+    },
+    {
+      "azimuth_deg": 97.5,
+      "horizon_height_deg": 5.0
+    },
+    {
+      "azimuth_deg": 105.0,
+      "horizon_height_deg": 4.6
+    },
+    {
+      "azimuth_deg": 112.5,
+      "horizon_height_deg": 3.8
+    },
+    {
+      "azimuth_deg": 120.0,
+      "horizon_height_deg": 4.2
+    },
+    {
+      "azimuth_deg": 127.5,
+      "horizon_height_deg": 4.6
+    },
+    {
+      "azimuth_deg": 135.0,
+      "horizon_height_deg": 4.2
+    },
+    {
+      "azimuth_deg": 142.5,
+      "horizon_height_deg": 4.6
+    },
+    {
+      "azimuth_deg": 150.0,
+      "horizon_height_deg": 3.8
+    },
+    {
+      "azimuth_deg": 157.5,
+      "horizon_height_deg": 5.0
+    },
+    {
+      "azimuth_deg": 165.0,
+      "horizon_height_deg": 4.6
+    },
+    {
+      "azimuth_deg": 172.5,
+      "horizon_height_deg": 4.2
+    },
+    {
+      "azimuth_deg": 180.0,
+      "horizon_height_deg": 4.2
+    }
+  ],
+  "tmy_hours_count": 8760,
+  "tmy_file_path": "data/raw/phase2/pvgis/pvgis_tmy_8760h.json",
+  "raw_artifacts": [
+    {
+      "layer_key": "pvgis_pvcalc_fixed_optimal",
+      "layer_name": "PVGIS v5.3 PVcalc Fixed Optimal",
+      "source_agency": "PVGIS_JRC",
+      "service_type": "REST_JSON",
+      "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc",
+      "raw_file_path": "data/raw/phase2/pvgis/pvgis_pvcalc_fixed_optimal.json",
+      "sha256": "a68ad2776722d4bfadc0c8a619f01cb0b898fd26121156820f58941a0bf67ba5",
+      "downloaded_at_utc": "2026-11-20T09:17:07.797156+00:00",
+      "http_status": 200,
+      "feature_count": 12
+    },
+    {
+      "layer_key": "pvgis_pvcalc_fixed_design",
+      "layer_name": "PVGIS v5.3 PVcalc Fixed Design",
+      "source_agency": "PVGIS_JRC",
+      "service_type": "REST_JSON",
+      "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc",
+      "raw_file_path": "data/raw/phase2/pvgis/pvgis_pvcalc_fixed_design.json",
+      "sha256": "1e5aed2912a1bf75e6ea983864792de2dd14635ea2687438e693f24ba6d24041",
+      "downloaded_at_utc": "2026-11-20T09:17:08.618812+00:00",
+      "http_status": 200,
+      "feature_count": 12
+    },
+    {
+      "layer_key": "pvgis_pvcalc_tracker_1axis",
+      "layer_name": "PVGIS v5.3 PVcalc Tracker 1-Axis",
+      "source_agency": "PVGIS_JRC",
+      "service_type": "REST_JSON",
+      "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc",
+      "raw_file_path": "data/raw/phase2/pvgis/pvgis_pvcalc_tracker_1axis.json",
+      "sha256": "c73f97798a913fa0b34e72238f53e2675937dadd011ffa54ee8211ebf44ac183",
+      "downloaded_at_utc": "2026-11-20T09:17:09.463939+00:00",
+      "http_status": 200,
+      "feature_count": 12
+    },
+    {
+      "layer_key": "pvgis_mrcalc_2005_2023",
+      "layer_name": "PVGIS v5.3 MRcalc 2005-2023",
+      "source_agency": "PVGIS_JRC",
+      "service_type": "REST_JSON",
+      "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/MRcalc",
+      "raw_file_path": "data/raw/phase2/pvgis/pvgis_mrcalc_2005_2023.json",
+      "sha256": "ed1c9df9cc495523fb5a8d01fb33d944b0d2ffdab64d067c852a89e8df045323",
+      "downloaded_at_utc": "2026-11-20T09:17:10.502526+00:00",
+      "http_status": 200,
+      "feature_count": 228
+    },
+    {
+      "layer_key": "pvgis_printhorizon",
+      "layer_name": "PVGIS v5.3 Horizon Profile DEM",
+      "source_agency": "PVGIS_JRC",
+      "service_type": "REST_JSON",
+      "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/printhorizon",
+      "raw_file_path": "data/raw/phase2/pvgis/pvgis_printhorizon.json",
+      "sha256": "7abdc8e9ffb7b00a4b91c621a44272ac96c8b7c19c41d151feb27cb37fbf8fb2",
+      "downloaded_at_utc": "2026-11-20T09:17:11.227113+00:00",
+      "http_status": 200,
+      "feature_count": 49
+    },
+    {
+      "layer_key": "pvgis_tmy_8760h",
+      "layer_name": "PVGIS v5.3 TMY 8760h",
+      "source_agency": "PVGIS_JRC",
+      "service_type": "REST_JSON",
+      "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy",
+      "raw_file_path": "data/raw/phase2/pvgis/pvgis_tmy_8760h.json",
+      "sha256": "9380ca4e10545d7c1bb0873e579662d7bd7f7b180c7daf377b25170a8037c16c",
+      "downloaded_at_utc": "2026-11-20T09:17:12.946081+00:00",
+      "http_status": 200,
+      "feature_count": 8760
+    }
+  ]
+}

@@ -1,0 +1,1208 @@
+{
+  "meteo_inputs": {
+    "tmy_file_path": "data/raw/phase2/pvgis/pvgis_tmy_8760h.json",
+    "horizon_file_path": "data/raw/phase2/pvgis/pvgis_printhorizon.json",
+    "radiation_db": "PVGIS-SARAH3",
+    "meteo_db": "ERA5",
+    "latitude_deg": 39.945692,
+    "longitude_deg": -0.68103,
+    "elevation_m": 915.0,
+    "reference_year_utc": 2019,
+    "irradiance_time_offset_h": 0.1699,
+    "solar_time_offset_applied_h": 0.1699,
+    "solar_time_offset_justification": "Desfase satelital oficial PVGIS-SARAH3 (+0.1699 h = +10.19 min) aplicado sobre las marcas HH:00 UTC para alinear la geometría solar G(h) ≈ Gb(n)·cos(θ_z) + Gd(h) sin artefactos de masa de aire.",
+    "tmy_hours_count": 8760,
+    "annual_ghi_kwh_m2": 1726.989,
+    "annual_dni_kwh_m2": 2027.50888,
+    "annual_dhi_kwh_m2": 595.397,
+    "temp_air_mean_c": 14.100247716894977,
+    "temp_air_min_c": -5.32,
+    "temp_air_max_c": 34.57,
+    "wind_speed_10m_mean_m_s": 2.446431506849315,
+    "wind_speed_2m_mean_m_s": 1.9434812301253406,
+    "horizon_points_count": 49,
+    "horizon_max_deg": 5.0,
+    "horizon_mean_deg": 2.330612244897959
+  },
+  "scenarios": [
+    {
+      "layout_id": "B2_FIXED",
+      "envelope_scenario": "B2",
+      "structure_type": "FIXED_SOUTH_2V",
+      "n_tables": 25,
+      "n_modules": 350,
+      "power_kwp": 203.0,
+      "power_kwac": 169.1667,
+      "dc_ac_ratio": 1.2,
+      "tilt_deg": 28.0,
+      "azimuth_deg": 180.0,
+      "gcr": 0.4378947368421053,
+      "tracker_max_tilt_deg": null,
+      "backtracking_enabled": false,
+      "hourly_csv_path": "data/processed/phase3_hourly_b2_fixed.csv",
+      "hours_simulated": 8760,
+      "horizon_shaded_hours_with_raw_dni": 0,
+      "annual_poa_unshaded_kwh_m2": 2056.4018712224038,
+      "annual_poa_kwh_m2": 2056.4018712224038,
+      "annual_energy_net_kwh": 352486.30867286184,
+      "annual_energy_net_mwh": 352.4863086728618,
+      "specific_yield_kwh_kwp_yr": 1736.3857570091716,
+      "performance_ratio_pct": 84.43805567911672,
+      "equivalent_hours_dc_h": 1736.3857570091716,
+      "equivalent_hours_ac_h": 2083.6624978371146,
+      "capacity_factor_dc_pct": 19.821755216999676,
+      "capacity_factor_ac_pct": 23.786101573483045,
+      "clipping_hours_count": 324,
+      "clipping_loss_kwh": 2434.16029716302,
+      "clipping_loss_pct_of_ac_preclip": 0.6689373927498788,
+      "peak_day_clipping_date_utc": "2019-04-09",
+      "mean_daytime_temp_cell_c": 29.11130924578603,
+      "max_temp_cell_c": 59.65826778929575,
+      "monthly": [
+        {
+          "month": 1,
+          "poa_kwh_m2": 116.86759112034866,
+          "energy_net_kwh": 20884.73123617315,
+          "energy_net_mwh": 20.88473123617315,
+          "specific_yield_kwh_kwp": 102.8804494392766,
+          "performance_ratio_pct": 88.03163345202495,
+          "clipping_loss_kwh": 0.0,
+          "mean_temp_cell_c": 20.96575202845772
+        },
+        {
+          "month": 2,
+          "poa_kwh_m2": 138.48495126536605,
+          "energy_net_kwh": 24462.875002972065,
+          "energy_net_mwh": 24.462875002972066,
+          "specific_yield_kwh_kwp": 120.5067734136555,
+          "performance_ratio_pct": 87.01795560641054,
+          "clipping_loss_kwh": 111.41525096848343,
+          "mean_temp_cell_c": 22.08347239715575
+        },
+        {
+          "month": 3,
+          "poa_kwh_m2": 175.12174124831736,
+          "energy_net_kwh": 30292.82432082971,
+          "energy_net_mwh": 30.29282432082971,
+          "specific_yield_kwh_kwp": 149.2257355705897,
+          "performance_ratio_pct": 85.21256955696444,
+          "clipping_loss_kwh": 469.8890834920945,
+          "mean_temp_cell_c": 24.130799025930628
+        },
+        {
+          "month": 4,
+          "poa_kwh_m2": 181.23801845983482,
+          "energy_net_kwh": 30991.788067372363,
+          "energy_net_mwh": 30.99178806737236,
+          "specific_yield_kwh_kwp": 152.66890673582444,
+          "performance_ratio_pct": 84.23668942819427,
+          "clipping_loss_kwh": 570.7594388040809,
+          "mean_temp_cell_c": 25.46665893149848
+        },
+        {
+          "month": 5,
+          "poa_kwh_m2": 183.7187595424073,
+          "energy_net_kwh": 31117.355633999785,
+          "energy_net_mwh": 31.117355633999786,
+          "specific_yield_kwh_kwp": 153.28746617733884,
+          "performance_ratio_pct": 83.43593575263387,
+          "clipping_loss_kwh": 486.5119414239201,
+          "mean_temp_cell_c": 27.503984194051085
+        },
+        {
+          "month": 6,
+          "poa_kwh_m2": 218.3653616926811,
+          "energy_net_kwh": 36548.401141406095,
+          "energy_net_mwh": 36.548401141406096,
+          "specific_yield_kwh_kwp": 180.04138493303495,
+          "performance_ratio_pct": 82.44960809600298,
+          "clipping_loss_kwh": 194.70668234900674,
+          "mean_temp_cell_c": 35.25831644920115
+        },
+        {
+          "month": 7,
+          "poa_kwh_m2": 226.84801409932572,
+          "energy_net_kwh": 37746.46747820702,
+          "energy_net_mwh": 37.74646747820702,
+          "specific_yield_kwh_kwp": 185.94318954781784,
+          "performance_ratio_pct": 81.96818045160508,
+          "clipping_loss_kwh": 177.96019168962468,
+          "mean_temp_cell_c": 37.51959792921577
+        },
+        {
+          "month": 8,
+          "poa_kwh_m2": 197.6059407696908,
+          "energy_net_kwh": 33164.68633732917,
+          "energy_net_mwh": 33.16468633732917,
+          "specific_yield_kwh_kwp": 163.3728391001437,
+          "performance_ratio_pct": 82.67607667248947,
+          "clipping_loss_kwh": 186.0960490257882,
+          "mean_temp_cell_c": 35.434326253184395
+        },
+        {
+          "month": 9,
+          "poa_kwh_m2": 167.1001512523918,
+          "energy_net_kwh": 28162.407748071695,
+          "energy_net_mwh": 28.162407748071693,
+          "specific_yield_kwh_kwp": 138.7310726505995,
+          "performance_ratio_pct": 83.0227092021341,
+          "clipping_loss_kwh": 227.04094157048488,
+          "mean_temp_cell_c": 32.47275495578983
+        },
+        {
+          "month": 10,
+          "poa_kwh_m2": 174.8269428983535,
+          "energy_net_kwh": 30083.489163689064,
+          "energy_net_mwh": 30.083489163689066,
+          "specific_yield_kwh_kwp": 148.19452789994614,
+          "performance_ratio_pct": 84.76641268394667,
+          "clipping_loss_kwh": 9.780717839537061,
+          "mean_temp_cell_c": 32.74215993003343
+        },
+        {
+          "month": 11,
+          "poa_kwh_m2": 143.48054929448568,
+          "energy_net_kwh": 25224.27190624112,
+          "energy_net_mwh": 25.22427190624112,
+          "specific_yield_kwh_kwp": 124.25749707507941,
+          "performance_ratio_pct": 86.60232880768245,
+          "clipping_loss_kwh": 0.0,
+          "mean_temp_cell_c": 25.603510911840228
+        },
+        {
+          "month": 12,
+          "poa_kwh_m2": 132.74384957920097,
+          "energy_net_kwh": 23807.010636570587,
+          "energy_net_mwh": 23.80701063657059,
+          "specific_yield_kwh_kwp": 117.27591446586496,
+          "performance_ratio_pct": 88.34753160890733,
+          "clipping_loss_kwh": 0.0,
+          "mean_temp_cell_c": 20.705009040169344
+        }
+      ],
+      "loss_tree": {
+        "poa_unshaded_energy_kwh": 417449.579858148,
+        "poa_nominal_energy_kwh": 417449.579858148,
+        "annual_energy_net_kwh": 352486.30867286184,
+        "total_loss_from_nominal_kwh": 64963.27118528617,
+        "total_loss_from_nominal_pct": 15.561944320883278,
+        "performance_ratio_pct": 84.43805567911672,
+        "steps": [
+          {
+            "stage_id": "horizon_dem",
+            "stage_label": "Sombreado por horizonte topográfico DEM",
+            "energy_in_kwh": 417449.579858148,
+            "loss_kwh": 0.0,
+            "loss_pct_of_prev": 0.0,
+            "loss_pct_of_nominal": 0.0,
+            "energy_out_kwh": 417449.579858148
+          },
+          {
+            "stage_id": "iam_optical",
+            "stage_label": "Pérdidas ópticas por ángulo de incidencia (IAM)",
+            "energy_in_kwh": 417449.579858148,
+            "loss_kwh": 8745.23630136752,
+            "loss_pct_of_prev": 2.0949203744172427,
+            "loss_pct_of_nominal": 2.0949203744172427,
+            "energy_out_kwh": 408704.3435567805
+          },
+          {
+            "stage_id": "soiling",
+            "stage_label": "Pérdidas por suciedad superficial (soiling)",
+            "energy_in_kwh": 408704.3435567805,
+            "loss_kwh": 8174.086871135689,
+            "loss_pct_of_prev": 2.0000000000000195,
+            "loss_pct_of_nominal": 1.958101592511674,
+            "energy_out_kwh": 400530.2566856448
+          },
+          {
+            "stage_id": "temperature",
+            "stage_label": "Efecto térmico de temperatura de célula (γ_pdc)",
+            "energy_in_kwh": 400530.2566856448,
+            "loss_kwh": 13958.634221333137,
+            "loss_pct_of_prev": 3.4850386427331848,
+            "loss_pct_of_nominal": 3.3437892609872475,
+            "energy_out_kwh": 386571.62246431166
+          },
+          {
+            "stage_id": "lid",
+            "stage_label": "Degradación inducida por la luz inicial (LID)",
+            "energy_in_kwh": 386571.62246431166,
+            "loss_kwh": 3865.7162246431108,
+            "loss_pct_of_prev": 0.9999999999999984,
+            "loss_pct_of_nominal": 0.926031887720837,
+            "energy_out_kwh": 382705.90623966855
+          },
+          {
+            "stage_id": "mismatch",
+            "stage_label": "Desajuste eléctrico entre módulos/strings (mismatch)",
+            "energy_in_kwh": 382705.90623966855,
+            "loss_kwh": 5740.588593595021,
+            "loss_pct_of_prev": 1.499999999999998,
+            "loss_pct_of_nominal": 1.3751573532654433,
+            "energy_out_kwh": 376965.3176460735
+          },
+          {
+            "stage_id": "dc_wiring",
+            "stage_label": "Pérdidas óhmicas en cableado DC",
+            "energy_in_kwh": 376965.3176460735,
+            "loss_kwh": 5654.479764691147,
+            "loss_pct_of_prev": 1.5000000000000115,
+            "loss_pct_of_nominal": 1.3545299929664738,
+            "energy_out_kwh": 371310.8378813824
+          },
+          {
+            "stage_id": "inverter_efficiency",
+            "stage_label": "Eficiencia de conversión del inversor DC/AC",
+            "energy_in_kwh": 371310.8378813824,
+            "loss_kwh": 7426.2167576276115,
+            "loss_pct_of_prev": 1.9999999999999902,
+            "loss_pct_of_nominal": 1.778949390762613,
+            "energy_out_kwh": 363884.62112375477
+          },
+          {
+            "stage_id": "inverter_clipping",
+            "stage_label": "Recorte de potencia por saturación del inversor (clipping AC)",
+            "energy_in_kwh": 363884.62112375477,
+            "loss_kwh": 2434.1602971630637,
+            "loss_pct_of_prev": 0.6689373927498908,
+            "loss_pct_of_nominal": 0.58310282597247,
+            "energy_out_kwh": 361450.4608265917
+          },
+          {
+            "stage_id": "ac_wiring",
+            "stage_label": "Pérdidas óhmicas en cableado AC",
+            "energy_in_kwh": 361450.4608265917,
+            "loss_kwh": 1807.2523041329696,
+            "loss_pct_of_prev": 0.500000000000003,
+            "loss_pct_of_nominal": 0.43292708660698265,
+            "energy_out_kwh": 359643.20852245874
+          },
+          {
+            "stage_id": "transformer",
+            "stage_label": "Pérdidas en centro de transformación BT/MT",
+            "energy_in_kwh": 359643.20852245874,
+            "loss_kwh": 3596.432085224602,
+            "loss_pct_of_prev": 1.000000000000004,
+            "loss_pct_of_nominal": 0.8615249023478936,
+            "energy_out_kwh": 356046.77643723413
+          },
+          {
+            "stage_id": "availability",
+            "stage_label": "Indisponibilidad técnica y mantenimiento",
+            "energy_in_kwh": 356046.77643723413,
+            "loss_kwh": 3560.467764372297,
+            "loss_pct_of_prev": 0.9999999999999876,
+            "loss_pct_of_nominal": 0.8529096533244006,
+            "energy_out_kwh": 352486.30867286184
+          }
+        ]
+      },
+      "exceedance": {
+        "lifetime_years": 30,
+        "annual_degradation_pct": 0.45,
+        "year_final_retention_pct": 87.73980533949114,
+        "uncertainty_budget": {
+          "interannual_source_variable": "GII_design",
+          "interannual_proxy_note": "Serie interanual oficial PVGIS MRcalc (2005-2023, 19 años) en el plano fijo de diseño 28° Sur (GII_design: σ = 3.54 %). Sin proxy; se registra DNI (5.32 %) como referencia informativa.",
+          "sigma_interannual_pct": 3.543391523754559,
+          "sigma_dni_reference_pct": 5.319781133695336,
+          "sigma_satellite_data_pct": 3.0,
+          "sigma_transposition_pct": 1.5,
+          "sigma_pv_model_pct": 2.0,
+          "sigma_soiling_availability_pct": 1.5,
+          "sigma_degradation_pct": 0.5,
+          "sigma_total_year1_pct": 5.482300930322564,
+          "sigma_lifetime_avg_pct": 4.2624547836922
+        },
+        "year1": {
+          "sigma_applied_pct": 5.482300930322564,
+          "p50_mwh": 352.4863086728618,
+          "p75_mwh": 339.4522258026027,
+          "p90_mwh": 327.7211446315067,
+          "p99_mwh": 307.5311244517755,
+          "p50_specific_yield_kwh_kwp": 1736.3857570091716,
+          "p75_specific_yield_kwh_kwp": 1672.17845222957,
+          "p90_specific_yield_kwh_kwp": 1614.3898750320527,
+          "p99_specific_yield_kwh_kwp": 1514.9316475456922,
+          "p90_to_p50_ratio": 0.929741486599585
+        },
+        "lifetime_total_p50_mwh": 9912.716933285814,
+        "lifetime_total_p75_mwh": 9627.728099569786,
+        "lifetime_total_p90_mwh": 9371.229259225043,
+        "lifetime_total_p99_mwh": 8929.776618406417,
+        "annual_series": [
+          {
+            "year": 1,
+            "degradation_factor": 1.0,
+            "sigma_year_pct": 5.482300930322564,
+            "p50_mwh": 352.4863086728618,
+            "p75_mwh": 339.4522258026027,
+            "p90_mwh": 327.7211446315067,
+            "p99_mwh": 307.5311244517755
+          },
+          {
+            "year": 2,
+            "degradation_factor": 0.9955,
+            "sigma_year_pct": 5.482328041605699,
+            "p50_mwh": 350.9001202838339,
+            "p75_mwh": 337.9246266199034,
+            "p90_mwh": 326.2462775621469,
+            "p99_mwh": 306.1470130780686
+          },
+          {
+            "year": 3,
+            "degradation_factor": 0.9910202500000002,
+            "sigma_year_pct": 5.482409374650688,
+            "p50_mwh": 349.32106974255674,
+            "p75_mwh": 336.4037741684953,
+            "p90_mwh": 324.7778052070642,
+            "p99_mwh": 304.7686905724671
+          },
+          {
+            "year": 4,
+            "degradation_factor": 0.9865606588750001,
+            "sigma_year_pct": 5.482544927044407,
+            "p50_mwh": 347.7491249287152,
+            "p75_mwh": 334.8896392422323,
+            "p90_mwh": 323.3157009829553,
+            "p99_mwh": 303.39613486576565
+          },
+          {
+            "year": 5,
+            "degradation_factor": 0.9821211359100627,
+            "sigma_year_pct": 5.48273469476538,
+            "p50_mwh": 346.18425386653604,
+            "p75_mwh": 333.3821927623198,
+            "p90_mwh": 321.8599384183971,
+            "p99_mwh": 302.02932397401156
+          },
+          {
+            "year": 6,
+            "degradation_factor": 0.9777015907984675,
+            "sigma_year_pct": 5.482978672184375,
+            "p50_mwh": 344.62642472413665,
+            "p75_mwh": 331.88140577671993,
+            "p90_mwh": 320.41049115330156,
+            "p99_mwh": 300.668235998046
+          },
+          {
+            "year": 7,
+            "degradation_factor": 0.9733019336398744,
+            "sigma_year_pct": 5.483276852065241,
+            "p50_mwh": 343.075605812878,
+            "p75_mwh": 330.38724945955914,
+            "p90_mwh": 318.9673329383735,
+            "p99_mwh": 299.3128491230473
+          },
+          {
+            "year": 8,
+            "degradation_factor": 0.968922074938495,
+            "sigma_year_pct": 5.483629225565974,
+            "p50_mwh": 341.5317655867201,
+            "p75_mwh": 328.89969511053926,
+            "p90_mwh": 317.53043763457094,
+            "p99_mwh": 297.9631416180765
+          },
+          {
+            "year": 9,
+            "degradation_factor": 0.9645619256012719,
+            "sigma_year_pct": 5.484035782240041,
+            "p50_mwh": 339.9948726415799,
+            "p75_mwh": 327.41871415434963,
+            "p90_mwh": 316.0997792125669,
+            "p99_mwh": 296.61909183562443
+          },
+          {
+            "year": 10,
+            "degradation_factor": 0.9602213969360662,
+            "sigma_year_pct": 5.4844965100379115,
+            "p50_mwh": 338.46489571469283,
+            "p75_mwh": 325.94427814008367,
+            "p90_mwh": 314.6753317522147,
+            "p99_mwh": 295.280678211161
+          },
+          {
+            "year": 11,
+            "degradation_factor": 0.9559004006498539,
+            "sigma_year_pct": 5.485011395308853,
+            "p50_mwh": 336.9418036839767,
+            "p75_mwh": 324.4763587406569,
+            "p90_mwh": 313.2570694420148,
+            "p99_mwh": 293.94787926268674
+          },
+          {
+            "year": 12,
+            "degradation_factor": 0.9515988488469297,
+            "sigma_year_pct": 5.485580422802947,
+            "p50_mwh": 335.42556556739885,
+            "p75_mwh": 323.01492775222835,
+            "p90_mwh": 311.8449665785854,
+            "p99_mwh": 292.6206735902865
+          },
+          {
+            "year": 13,
+            "degradation_factor": 0.9473166540271185,
+            "sigma_year_pct": 5.486203575673345,
+            "p50_mwh": 333.91615052234556,
+            "p75_mwh": 321.55995709362344,
+            "p90_mwh": 310.4389975661335,
+            "p99_mwh": 291.29903987568474
+          },
+          {
+            "year": 14,
+            "degradation_factor": 0.9430537290839965,
+            "sigma_year_pct": 5.486880835478758,
+            "p50_mwh": 332.413527844995,
+            "p75_mwh": 320.11141880576116,
+            "p90_mwh": 309.03913691593016,
+            "p99_mwh": 289.9829568818034
+          },
+          {
+            "year": 15,
+            "degradation_factor": 0.9388099873031186,
+            "sigma_year_pct": 5.487612182186183,
+            "p50_mwh": 330.91766696969256,
+            "p75_mwh": 318.6692850510825,
+            "p90_mwh": 307.6453592457878,
+            "p99_mwh": 288.67240345232227
+          },
+          {
+            "year": 16,
+            "degradation_factor": 0.9345853423602546,
+            "sigma_year_pct": 5.488397594173857,
+            "p50_mwh": 329.42853746832895,
+            "p75_mwh": 317.23352811298207,
+            "p90_mwh": 306.25763927953886,
+            "p99_mwh": 287.3673585112403
+          },
+          {
+            "year": 17,
+            "degradation_factor": 0.9303797083196335,
+            "sigma_year_pct": 5.489237048234444,
+            "p50_mwh": 327.94610904972143,
+            "p75_mwh": 315.80412039524225,
+            "p90_mwh": 304.8759518465187,
+            "p99_mwh": 286.06780106244065
+          },
+          {
+            "year": 18,
+            "degradation_factor": 0.9261929996321951,
+            "sigma_year_pct": 5.49013051957846,
+            "p50_mwh": 326.4703515589977,
+            "p75_mwh": 314.38103442147053,
+            "p90_mwh": 303.50027188104985,
+            "p99_mwh": 284.77371018925714
+          },
+          {
+            "year": 19,
+            "degradation_factor": 0.9220251311338503,
+            "sigma_year_pct": 5.4910779818379165,
+            "p50_mwh": 325.00123497698223,
+            "p75_mwh": 312.96424283453797,
+            "p90_mwh": 302.1305744219286,
+            "p99_mwh": 283.4850650540427
+          },
+          {
+            "year": 20,
+            "degradation_factor": 0.9178760180437481,
+            "sigma_year_pct": 5.492079407070197,
+            "p50_mwh": 323.5387294195859,
+            "p75_mwh": 311.5537183960222,
+            "p90_mwh": 300.76683461191504,
+            "p99_mwh": 282.20184489774095
+          },
+          {
+            "year": 21,
+            "degradation_factor": 0.9137455759625512,
+            "sigma_year_pct": 5.4931347657621625,
+            "p50_mwh": 322.08280513719774,
+            "p75_mwh": 310.14943398565134,
+            "p90_mwh": 299.4090276972246,
+            "p99_mwh": 280.92402903945907
+          },
+          {
+            "year": 22,
+            "degradation_factor": 0.9096337208707198,
+            "sigma_year_pct": 5.494244026834481,
+            "p50_mwh": 320.63343251408037,
+            "p75_mwh": 308.75136260075203,
+            "p90_mwh": 298.05712902702294,
+            "p99_mwh": 279.6515968760441
+          },
+          {
+            "year": 23,
+            "degradation_factor": 0.9055403691268017,
+            "sigma_year_pct": 5.495407157646181,
+            "p50_mwh": 319.190582067767,
+            "p75_mwh": 307.3594773556987,
+            "p90_mwh": 296.71111405292254,
+            "p99_mwh": 278.3845278816606
+          },
+          {
+            "year": 24,
+            "degradation_factor": 0.901465437465731,
+            "sigma_year_pct": 5.496624123999423,
+            "p50_mwh": 317.7542244484621,
+            "p75_mwh": 305.9737514813663,
+            "p90_mwh": 295.3709583284826,
+            "p99_mwh": 277.1228016073711
+          },
+          {
+            "year": 25,
+            "degradation_factor": 0.8974088429971353,
+            "sigma_year_pct": 5.497894890144501,
+            "p50_mwh": 316.324330438444,
+            "p75_mwh": 304.5941583245856,
+            "p90_mwh": 294.0366375087106,
+            "p99_mwh": 275.8663976807192
+          },
+          {
+            "year": 26,
+            "degradation_factor": 0.8933705032036483,
+            "sigma_year_pct": 5.499219418785056,
+            "p50_mwh": 314.90087095147106,
+            "p75_mwh": 303.2206713476006,
+            "p90_mwh": 292.7081273495676,
+            "p99_mwh": 274.6152958053144
+          },
+          {
+            "year": 27,
+            "degradation_factor": 0.889350335939232,
+            "sigma_year_pct": 5.50059767108351,
+            "p50_mwh": 313.48381703218945,
+            "p75_mwh": 301.85326412752903,
+            "p90_mwh": 291.3854037074743,
+            "p99_mwh": 273.3694757604198
+          },
+          {
+            "year": 28,
+            "degradation_factor": 0.8853482594275054,
+            "sigma_year_pct": 5.502029606666713,
+            "p50_mwh": 312.0731398555446,
+            "p75_mwh": 300.4919103558252,
+            "p90_mwh": 290.0684425388219,
+            "p99_mwh": 272.1289174005422
+          },
+          {
+            "year": 29,
+            "degradation_factor": 0.8813641922600817,
+            "sigma_year_pct": 5.503515183631806,
+            "p50_mwh": 310.6688107261947,
+            "p75_mwh": 299.13658383774566,
+            "p90_mwh": 288.75721989948323,
+            "p99_mwh": 270.89360065502484
+          },
+          {
+            "year": 30,
+            "degradation_factor": 0.8773980533949114,
+            "sigma_year_pct": 5.505054358552298,
+            "p50_mwh": 309.2708010779268,
+            "p75_mwh": 297.78725849181694,
+            "p90_mwh": 287.45171194432794,
+            "p99_mwh": 269.6635055276418
+          }
+        ]
+      }
+    },
+    {
+      "layout_id": "B2_TRACKER",
+      "envelope_scenario": "B2",
+      "structure_type": "TRACKER_1AX_NS_1V",
+      "n_tables": 26,
+      "n_modules": 364,
+      "power_kwp": 211.12,
+      "power_kwac": 175.9333,
+      "dc_ac_ratio": 1.2,
+      "tilt_deg": 0.0,
+      "azimuth_deg": 180.0,
+      "gcr": 0.38,
+      "tracker_max_tilt_deg": 55.0,
+      "backtracking_enabled": true,
+      "hourly_csv_path": "data/processed/phase3_hourly_b2_tracker.csv",
+      "hours_simulated": 8760,
+      "horizon_shaded_hours_with_raw_dni": 0,
+      "annual_poa_unshaded_kwh_m2": 2297.425058373959,
+      "annual_poa_kwh_m2": 2297.425058373959,
+      "annual_energy_net_kwh": 412031.5599466879,
+      "annual_energy_net_mwh": 412.0315599466879,
+      "specific_yield_kwh_kwp_yr": 1951.6462672730574,
+      "performance_ratio_pct": 84.94928964753122,
+      "equivalent_hours_dc_h": 1951.6462672730574,
+      "equivalent_hours_ac_h": 2341.9759644518003,
+      "capacity_factor_dc_pct": 22.27906697800294,
+      "capacity_factor_ac_pct": 26.734885438947487,
+      "clipping_hours_count": 310,
+      "clipping_loss_kwh": 1441.4312711453272,
+      "clipping_loss_pct_of_ac_preclip": 0.3399991361929314,
+      "peak_day_clipping_date_utc": "2019-05-16",
+      "mean_daytime_temp_cell_c": 30.571051382029733,
+      "max_temp_cell_c": 59.4297655838608,
+      "monthly": [
+        {
+          "month": 1,
+          "poa_kwh_m2": 98.28104746589902,
+          "energy_net_kwh": 18246.646559675897,
+          "energy_net_mwh": 18.2466465596759,
+          "specific_yield_kwh_kwp": 86.42784463658533,
+          "performance_ratio_pct": 87.93948260123456,
+          "clipping_loss_kwh": 0.0,
+          "mean_temp_cell_c": 19.230903675567237
+        },
+        {
+          "month": 2,
+          "poa_kwh_m2": 130.49175790895669,
+          "energy_net_kwh": 24231.072722771536,
+          "energy_net_mwh": 24.231072722771536,
+          "specific_yield_kwh_kwp": 114.77393294226759,
+          "performance_ratio_pct": 87.95492894068045,
+          "clipping_loss_kwh": 0.0,
+          "mean_temp_cell_c": 21.398065597145887
+        },
+        {
+          "month": 3,
+          "poa_kwh_m2": 185.77439928550342,
+          "energy_net_kwh": 34109.78721554596,
+          "energy_net_mwh": 34.109787215545964,
+          "specific_yield_kwh_kwp": 161.56587351054358,
+          "performance_ratio_pct": 86.96885799762137,
+          "clipping_loss_kwh": 73.38615505191328,
+          "mean_temp_cell_c": 24.961669862916168
+        },
+        {
+          "month": 4,
+          "poa_kwh_m2": 214.31037905230613,
+          "energy_net_kwh": 38943.5063136386,
+          "energy_net_mwh": 38.9435063136386,
+          "specific_yield_kwh_kwp": 184.4614736341351,
+          "performance_ratio_pct": 86.07211393579502,
+          "clipping_loss_kwh": 156.32576297628486,
+          "mean_temp_cell_c": 27.65872741334706
+        },
+        {
+          "month": 5,
+          "poa_kwh_m2": 236.10142165283028,
+          "energy_net_kwh": 41947.79634180011,
+          "energy_net_mwh": 41.94779634180011,
+          "specific_yield_kwh_kwp": 198.69172196760186,
+          "performance_ratio_pct": 84.15524166549213,
+          "clipping_loss_kwh": 603.399776277981,
+          "mean_temp_cell_c": 30.69400257274354
+        },
+        {
+          "month": 6,
+          "poa_kwh_m2": 292.97951791759505,
+          "energy_net_kwh": 51292.001100269525,
+          "energy_net_mwh": 51.29200110026952,
+          "specific_yield_kwh_kwp": 242.95188092207997,
+          "performance_ratio_pct": 82.92452750584903,
+          "clipping_loss_kwh": 336.4162261516093,
+          "mean_temp_cell_c": 39.58256962180222
+        },
+        {
+          "month": 7,
+          "poa_kwh_m2": 302.6998400097577,
+          "energy_net_kwh": 52759.87018246281,
+          "energy_net_mwh": 52.759870182462805,
+          "specific_yield_kwh_kwp": 249.9046522473608,
+          "performance_ratio_pct": 82.55856766865321,
+          "clipping_loss_kwh": 244.51020014457356,
+          "mean_temp_cell_c": 41.86298324567605
+        },
+        {
+          "month": 8,
+          "poa_kwh_m2": 245.1540761994052,
+          "energy_net_kwh": 43294.790537020424,
+          "energy_net_mwh": 43.294790537020425,
+          "specific_yield_kwh_kwp": 205.07195214579588,
+          "performance_ratio_pct": 83.65023144832108,
+          "clipping_loss_kwh": 27.07601512320059,
+          "mean_temp_cell_c": 38.513595660501714
+        },
+        {
+          "month": 9,
+          "poa_kwh_m2": 188.47928023849008,
+          "energy_net_kwh": 33608.124721141496,
+          "energy_net_mwh": 33.60812472114149,
+          "specific_yield_kwh_kwp": 159.18967753477403,
+          "performance_ratio_pct": 84.46004108958036,
+          "clipping_loss_kwh": 0.31713541976455417,
+          "mean_temp_cell_c": 34.017488369032385
+        },
+        {
+          "month": 10,
+          "poa_kwh_m2": 173.0849622154116,
+          "energy_net_kwh": 31242.987751673296,
+          "energy_net_mwh": 31.242987751673297,
+          "specific_yield_kwh_kwp": 147.98686885029034,
+          "performance_ratio_pct": 85.49955291096542,
+          "clipping_loss_kwh": 0.0,
+          "mean_temp_cell_c": 32.631121666933595
+        },
+        {
+          "month": 11,
+          "poa_kwh_m2": 123.96895868418264,
+          "energy_net_kwh": 22696.609431692552,
+          "energy_net_mwh": 22.69660943169255,
+          "specific_yield_kwh_kwp": 107.50572864575858,
+          "performance_ratio_pct": 86.71987712636597,
+          "clipping_loss_kwh": 0.0,
+          "mean_temp_cell_c": 23.817617346626832
+        },
+        {
+          "month": 12,
+          "poa_kwh_m2": 106.099417743621,
+          "energy_net_kwh": 19658.36706899573,
+          "energy_net_mwh": 19.65836706899573,
+          "specific_yield_kwh_kwp": 93.11466023586458,
+          "performance_ratio_pct": 87.7617071008506,
+          "clipping_loss_kwh": 0.0,
+          "mean_temp_cell_c": 18.219606710850496
+        }
+      ],
+      "loss_tree": {
+        "poa_unshaded_energy_kwh": 485032.3783239102,
+        "poa_nominal_energy_kwh": 485032.3783239102,
+        "annual_energy_net_kwh": 412031.5599466879,
+        "total_loss_from_nominal_kwh": 73000.81837722228,
+        "total_loss_from_nominal_pct": 15.05071035246878,
+        "performance_ratio_pct": 84.94928964753122,
+        "steps": [
+          {
+            "stage_id": "horizon_dem",
+            "stage_label": "Sombreado por horizonte topográfico DEM",
+            "energy_in_kwh": 485032.3783239102,
+            "loss_kwh": 0.0,
+            "loss_pct_of_prev": 0.0,
+            "loss_pct_of_nominal": 0.0,
+            "energy_out_kwh": 485032.3783239102
+          },
+          {
+            "stage_id": "iam_optical",
+            "stage_label": "Pérdidas ópticas por ángulo de incidencia (IAM)",
+            "energy_in_kwh": 485032.3783239102,
+            "loss_kwh": 7413.864377107064,
+            "loss_pct_of_prev": 1.52852978655293,
+            "loss_pct_of_nominal": 1.52852978655293,
+            "energy_out_kwh": 477618.5139468031
+          },
+          {
+            "stage_id": "soiling",
+            "stage_label": "Pérdidas por suciedad superficial (soiling)",
+            "energy_in_kwh": 477618.5139468031,
+            "loss_kwh": 9552.370278936054,
+            "loss_pct_of_prev": 1.9999999999999982,
+            "loss_pct_of_nominal": 1.9694294042689398,
+            "energy_out_kwh": 468066.14366786706
+          },
+          {
+            "stage_id": "temperature",
+            "stage_label": "Efecto térmico de temperatura de célula (γ_pdc)",
+            "energy_in_kwh": 468066.14366786706,
+            "loss_kwh": 17682.723401211144,
+            "loss_pct_of_prev": 3.7778257710855816,
+            "loss_pct_of_nominal": 3.6456789673126564,
+            "energy_out_kwh": 450383.4202666559
+          },
+          {
+            "stage_id": "lid",
+            "stage_label": "Degradación inducida por la luz inicial (LID)",
+            "energy_in_kwh": 450383.4202666559,
+            "loss_kwh": 4503.834202666534,
+            "loss_pct_of_prev": 0.9999999999999944,
+            "loss_pct_of_nominal": 0.9285636184186495,
+            "energy_out_kwh": 445879.5860639894
+          },
+          {
+            "stage_id": "mismatch",
+            "stage_label": "Desajuste eléctrico entre módulos/strings (mismatch)",
+            "energy_in_kwh": 445879.5860639894,
+            "loss_kwh": 6688.193790959835,
+            "loss_pct_of_prev": 1.4999999999999987,
+            "loss_pct_of_nominal": 1.378916973351701,
+            "energy_out_kwh": 439191.39227302955
+          },
+          {
+            "stage_id": "dc_wiring",
+            "stage_label": "Pérdidas óhmicas en cableado DC",
+            "energy_in_kwh": 439191.39227302955,
+            "loss_kwh": 6587.870884095435,
+            "loss_pct_of_prev": 1.4999999999999982,
+            "loss_pct_of_nominal": 1.3582332187514252,
+            "energy_out_kwh": 432603.5213889341
+          },
+          {
+            "stage_id": "inverter_efficiency",
+            "stage_label": "Eficiencia de conversión del inversor DC/AC",
+            "energy_in_kwh": 432603.5213889341,
+            "loss_kwh": 8652.070427778759,
+            "loss_pct_of_prev": 2.0000000000000178,
+            "loss_pct_of_nominal": 1.7838129606268898,
+            "energy_out_kwh": 423951.45096115535
+          },
+          {
+            "stage_id": "inverter_clipping",
+            "stage_label": "Recorte de potencia por saturación del inversor (clipping AC)",
+            "energy_in_kwh": 423951.45096115535,
+            "loss_kwh": 1441.431271145353,
+            "loss_pct_of_prev": 0.3399991361929375,
+            "loss_pct_of_nominal": 0.29718248421402266,
+            "energy_out_kwh": 422510.01969001
+          },
+          {
+            "stage_id": "ac_wiring",
+            "stage_label": "Pérdidas óhmicas en cableado AC",
+            "energy_in_kwh": 422510.01969001,
+            "loss_kwh": 2112.5500984500395,
+            "loss_pct_of_prev": 0.4999999999999975,
+            "loss_pct_of_nominal": 0.4355482629325118,
+            "energy_out_kwh": 420397.46959155996
+          },
+          {
+            "stage_id": "transformer",
+            "stage_label": "Pérdidas en centro de transformación BT/MT",
+            "energy_in_kwh": 420397.46959155996,
+            "loss_kwh": 4203.974695915589,
+            "loss_pct_of_prev": 0.9999999999999976,
+            "loss_pct_of_nominal": 0.8667410432357007,
+            "energy_out_kwh": 416193.49489564437
+          },
+          {
+            "stage_id": "availability",
+            "stage_label": "Indisponibilidad técnica y mantenimiento",
+            "energy_in_kwh": 416193.49489564437,
+            "loss_kwh": 4161.9349489564775,
+            "loss_pct_of_prev": 1.0000000000000082,
+            "loss_pct_of_nominal": 0.8580736328033528,
+            "energy_out_kwh": 412031.5599466879
+          }
+        ]
+      },
+      "exceedance": {
+        "lifetime_years": 30,
+        "annual_degradation_pct": 0.45,
+        "year_final_retention_pct": 87.73980533949114,
+        "uncertainty_budget": {
+          "interannual_source_variable": "GII_opt",
+          "interannual_proxy_note": "Proxy documentado: PVGIS MRcalc (2005-2023, 19 años) no publica serie multianual para seguidor 1 eje, por lo que se adopta la desviación interanual del plano óptimo inclinado (GII_opt: σ = 3.68 %), registrando DNI (5.32 %) como cota superior informativa (la componente difusa amortigua la variabilidad frente a DNI pura).",
+          "sigma_interannual_pct": 3.681998962209096,
+          "sigma_dni_reference_pct": 5.319781133695336,
+          "sigma_satellite_data_pct": 3.0,
+          "sigma_transposition_pct": 1.5,
+          "sigma_pv_model_pct": 2.0,
+          "sigma_soiling_availability_pct": 1.5,
+          "sigma_degradation_pct": 0.5,
+          "sigma_total_year1_pct": 5.572891202751841,
+          "sigma_lifetime_avg_pct": 4.266368933717558
+        },
+        "year1": {
+          "sigma_applied_pct": 5.572891202751841,
+          "p50_mwh": 412.0315599466879,
+          "p75_mwh": 396.5438787128267,
+          "p90_mwh": 382.6044824764366,
+          "p99_mwh": 358.61379592323027,
+          "p50_specific_yield_kwh_kwp": 1951.6462672730574,
+          "p75_specific_yield_kwh_kwp": 1878.2866555173678,
+          "p90_specific_yield_kwh_kwp": 1812.2607165424242,
+          "p99_specific_yield_kwh_kwp": 1698.6254069876388,
+          "p90_to_p50_ratio": 0.9285805255450365
+        },
+        "lifetime_total_p50_mwh": 11587.264869122444,
+        "lifetime_total_p75_mwh": 11253.827172568816,
+        "lifetime_total_p90_mwh": 10953.722844346436,
+        "lifetime_total_p99_mwh": 10437.222075622458,
+        "annual_series": [
+          {
+            "year": 1,
+            "degradation_factor": 1.0,
+            "sigma_year_pct": 5.572891202751841,
+            "p50_mwh": 412.0315599466879,
+            "p75_mwh": 396.5438787128267,
+            "p90_mwh": 382.6044824764366,
+            "p99_mwh": 358.61379592323027
+          },
+          {
+            "year": 2,
+            "degradation_factor": 0.9955,
+            "sigma_year_pct": 5.572917873328961,
+            "p50_mwh": 410.17741792692783,
+            "p75_mwh": 394.7593574716766,
+            "p90_mwh": 380.8826221078003,
+            "p99_mwh": 356.9997793468312
+          },
+          {
+            "year": 3,
+            "degradation_factor": 0.9910202500000002,
+            "sigma_year_pct": 5.572997884294499,
+            "p50_mwh": 408.33161954625666,
+            "p75_mwh": 392.9827200004596,
+            "p90_mwh": 379.16823161251176,
+            "p99_mwh": 355.39252029849047
+          },
+          {
+            "year": 4,
+            "degradation_factor": 0.9865606588750001,
+            "sigma_year_pct": 5.573131233351102,
+            "p50_mwh": 406.4941272582985,
+            "p75_mwh": 391.2139321491849,
+            "p90_mwh": 377.4612798974326,
+            "p99_mwh": 353.7919929461289
+          },
+          {
+            "year": 5,
+            "degradation_factor": 0.9821211359100627,
+            "sigma_year_pct": 5.573317916670216,
+            "p50_mwh": 404.6649036856362,
+            "p75_mwh": 389.4529599167131,
+            "p90_mwh": 375.76173600017853,
+            "p99_mwh": 352.1981715572751
+          },
+          {
+            "year": 6,
+            "degradation_factor": 0.9777015907984675,
+            "sigma_year_pct": 5.573557928892634,
+            "p50_mwh": 402.84391161905086,
+            "p75_mwh": 387.6997694500635,
+            "p90_mwh": 374.0695690884882,
+            "p99_mwh": 350.61103049853864
+          },
+          {
+            "year": 7,
+            "degradation_factor": 0.9733019336398744,
+            "sigma_year_pct": 5.5738512631292645,
+            "p50_mwh": 401.0311140167651,
+            "p75_mwh": 385.9543270437255,
+            "p90_mwh": 372.384748459595,
+            "p99_mwh": 349.0305442350881
+          },
+          {
+            "year": 8,
+            "degradation_factor": 0.968922074938495,
+            "sigma_year_pct": 5.574197910962123,
+            "p50_mwh": 399.2264740036897,
+            "p75_mwh": 384.21659913897236,
+            "p90_mwh": 370.7072435396019,
+            "p99_mwh": 347.45668733012917
+          },
+          {
+            "year": 9,
+            "degradation_factor": 0.9645619256012719,
+            "sigma_year_pct": 5.574597862445537,
+            "p50_mwh": 397.42995487067316,
+            "p75_mwh": 382.4865523231778,
+            "p90_mwh": 369.03702388285836,
+            "p99_mwh": 345.8894344443864
+          },
+          {
+            "year": 10,
+            "degradation_factor": 0.9602213969360662,
+            "sigma_year_pct": 5.57505110610757,
+            "p50_mwh": 395.64152007375515,
+            "p75_mwh": 380.7641533291367,
+            "p90_mwh": 367.37405917134095,
+            "p99_mwh": 344.32876033558654
+          },
+          {
+            "year": 11,
+            "degradation_factor": 0.9559004006498539,
+            "sigma_year_pct": 5.575557628951671,
+            "p50_mwh": 393.86113323342323,
+            "p75_mwh": 379.0493690343879,
+            "p90_mwh": 365.71831921403617,
+            "p99_mwh": 342.77463985794503
+          },
+          {
+            "year": 12,
+            "degradation_factor": 0.9515988488469297,
+            "sigma_year_pct": 5.576117416458532,
+            "p50_mwh": 392.0887581338729,
+            "p75_mwh": 377.3421664605405,
+            "p90_mwh": 364.0697739463265,
+            "p99_mwh": 341.22704796165436
+          },
+          {
+            "year": 13,
+            "degradation_factor": 0.9473166540271185,
+            "sigma_year_pct": 5.576730452588166,
+            "p50_mwh": 390.32435872227046,
+            "p75_mwh": 375.6425127726031,
+            "p90_mwh": 362.42839342937907,
+            "p99_mwh": 339.6859596923748
+          },
+          {
+            "year": 14,
+            "degradation_factor": 0.9430537290839965,
+            "sigma_year_pct": 5.577396719782204,
+            "p50_mwh": 388.56789910802024,
+            "p75_mwh": 373.9503752783164,
+            "p90_mwh": 360.7941478495371,
+            "p99_mwh": 338.15135019072835
+          },
+          {
+            "year": 15,
+            "degradation_factor": 0.9388099873031186,
+            "sigma_year_pct": 5.578116198966405,
+            "p50_mwh": 386.8193435620342,
+            "p75_mwh": 372.26572142748876,
+            "p90_mwh": 359.16700751771447,
+            "p99_mwh": 336.6231946917941
+          },
+          {
+            "year": 16,
+            "degradation_factor": 0.9345853423602546,
+            "sigma_year_pct": 5.57888886955338,
+            "p50_mwh": 385.078656516005,
+            "p75_mwh": 370.58851881133387,
+            "p90_mwh": 357.54694286879294,
+            "p99_mwh": 335.1014685246069
+          },
+          {
+            "year": 17,
+            "degradation_factor": 0.9303797083196335,
+            "sigma_year_pct": 5.579714709445528,
+            "p50_mwh": 383.34580256168306,
+            "p75_mwh": 368.91873516181363,
+            "p90_mwh": 355.9339244610223,
+            "p99_mwh": 333.58614711165853
+          },
+          {
+            "year": 18,
+            "degradation_factor": 0.9261929996321951,
+            "sigma_year_pct": 5.580593695038196,
+            "p50_mwh": 381.6207464501555,
+            "p75_mwh": 367.2563383509816,
+            "p90_mwh": 354.3279229754233,
+            "p99_mwh": 332.0772059684007
+          },
+          {
+            "year": 19,
+            "degradation_factor": 0.9220251311338503,
+            "sigma_year_pct": 5.581525801223029,
+            "p50_mwh": 379.9034530911298,
+            "p75_mwh": 365.60129639033124,
+            "p90_mwh": 352.7289092151938,
+            "p99_mwh": 330.5746207027516
+          },
+          {
+            "year": 20,
+            "degradation_factor": 0.9178760180437481,
+            "sigma_year_pct": 5.582511001391554,
+            "p50_mwh": 378.19388755221973,
+            "p75_mwh": 363.9535774301468,
+            "p90_mwh": 351.1368541051173,
+            "p99_mwh": 329.07836701460457
+          },
+          {
+            "year": 21,
+            "degradation_factor": 0.9137455759625512,
+            "sigma_year_pct": 5.5835492674389595,
+            "p50_mwh": 376.49201505823476,
+            "p75_mwh": 362.3131497588566,
+            "p90_mwh": 349.5517286909747,
+            "p99_mwh": 327.58842069533915
+          },
+          {
+            "year": 22,
+            "degradation_factor": 0.9096337208707198,
+            "sigma_year_pct": 5.584640569768084,
+            "p50_mwh": 374.79780099047275,
+            "p75_mwh": 360.67998180238993,
+            "p90_mwh": 347.97350413895884,
+            "p99_mwh": 326.10475762733535
+          },
+          {
+            "year": 23,
+            "degradation_factor": 0.9055403691268017,
+            "sigma_year_pct": 5.5857848772936185,
+            "p50_mwh": 373.11121088601567,
+            "p75_mwh": 359.0540421235373,
+            "p90_mwh": 346.402151735092,
+            "p99_mwh": 324.6273537834901
+          },
+          {
+            "year": 24,
+            "degradation_factor": 0.901465437465731,
+            "sigma_year_pct": 5.586982157446507,
+            "p50_mwh": 371.4322104370286,
+            "p75_mwh": 357.4352994213126,
+            "p90_mwh": 344.8376428846462,
+            "p99_mwh": 323.15618522673657
+          },
+          {
+            "year": 25,
+            "degradation_factor": 0.8974088429971353,
+            "sigma_year_pct": 5.588232376178555,
+            "p50_mwh": 369.76076549006194,
+            "p75_mwh": 355.82372253031997,
+            "p90_mwh": 343.27994911156657,
+            "p99_mwh": 321.6912281095665
+          },
+          {
+            "year": 26,
+            "degradation_factor": 0.8933705032036483,
+            "sigma_year_pct": 5.589535497967238,
+            "p50_mwh": 368.0968420453567,
+            "p75_mwh": 354.2192804201217,
+            "p90_mwh": 341.7290420578975,
+            "p99_mwh": 320.2324586735548
+          },
+          {
+            "year": 27,
+            "degradation_factor": 0.889350335939232,
+            "sigma_year_pct": 5.590891485820713,
+            "p50_mwh": 366.44040625615264,
+            "p75_mwh": 352.62194219461065,
+            "p90_mwh": 340.18489348321174,
+            "p99_mwh": 318.7798532488867
+          },
+          {
+            "year": 28,
+            "degradation_factor": 0.8853482594275054,
+            "sigma_year_pct": 5.59230030128303,
+            "p50_mwh": 364.79142442799997,
+            "p75_mwh": 351.0316770913851,
+            "p90_mwh": 338.64747526404227,
+            "p99_mwh": 317.33338825388853
+          },
+          {
+            "year": 29,
+            "degradation_factor": 0.8813641922600817,
+            "sigma_year_pct": 5.593761904439537,
+            "p50_mwh": 363.149863018074,
+            "p75_mwh": 349.4484544811269,
+            "p90_mwh": 337.11675939331747,
+            "p99_mwh": 315.89304019456074
+          },
+          {
+            "year": 30,
+            "degradation_factor": 0.8773980533949114,
+            "sigma_year_pct": 5.595276253922488,
+            "p50_mwh": 361.5156886344927,
+            "p75_mwh": 347.8722438669819,
+            "p90_mwh": 335.592717979799,
+            "p99_mwh": 314.45878566411346
+          }
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "fixed_layout_id": "B2_FIXED",
+    "tracker_layout_id": "B2_TRACKER",
+    "delta_power_kwp": 8.120000000000005,
+    "delta_power_pct": 4.000000000000002,
+    "delta_poa_kwh_m2": 241.02318715155525,
+    "poa_gain_pct": 11.720626718175561,
+    "delta_specific_yield_kwh_kwp": 215.26051026388586,
+    "specific_yield_gain_pct": 12.397044227928946,
+    "delta_annual_energy_p50_mwh": 59.54525127382607,
+    "annual_energy_p50_gain_pct": 16.89292599704611,
+    "delta_annual_energy_p90_mwh": 54.88333784492988,
+    "annual_energy_p90_gain_pct": 16.746962698010016,
+    "delta_pr_pct_points": 0.5112339684145013,
+    "delta_lifetime_30yr_p50_mwh": 1674.5479358366301,
+    "delta_lifetime_30yr_p90_mwh": 1582.4935851213922,
+    "recommended_technical_layout_id": "B2_TRACKER",
+    "recommendation_note": "Se recomienda técnicamente B2_TRACKER por mayor energía anual bancable P90 Año 1 (382.60 MWh/año frente a 327.72 MWh/año en B2_FIXED; +54.88 MWh/año, +16.75 %), manteniendo la envolvente B2 respetuosa con la mancha forestal MFE."
+  }
+}

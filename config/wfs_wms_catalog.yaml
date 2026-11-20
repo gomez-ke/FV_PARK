@@ -40,6 +40,7 @@ services:
     wfs_infraestructura_verde: "https://terramapas.icv.gva.es/0701_InfraestructuraVerde"
     wfs_planeamiento: "https://terramapas.icv.gva.es/0702_Planeamiento"
     wfs_patfor: "https://terramapas.icv.gva.es/0506_PATFOR"
+    wfs_fotovoltaicas: "https://terramapas.icv.gva.es/2601_Fotovoltaicas"
     rest_forestal: "https://carto.icv.gva.es/arcgis/rest/services/tm_medio_ambiente/forestal/MapServer"
     rest_espacios_protegidos: "https://carto.icv.gva.es/arcgis/rest/services/tm_medio_ambiente/espacios_protegidos/MapServer"
     rest_ordenacion_territorial: "https://carto.icv.gva.es/arcgis/rest/services/tm_infraestructuras/ordenacion_territorial/MapServer"
@@ -76,3 +77,9 @@ services:
       patricova_peligrosidad_6_id: 9
       patricova_geomorfologica_id: 10
       patricova_cauces_id: 3
+  pvgis:
+    base_url: "https://re.jrc.ec.europa.eu/api/v5_3/"
+    pvcalc: "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc"
+    mrcalc: "https://re.jrc.ec.europa.eu/api/v5_3/MRcalc"
+    printhorizon: "https://re.jrc.ec.europa.eu/api/v5_3/printhorizon"
+    tmy: "https://re.jrc.ec.europa.eu/api/v5_3/tmy"

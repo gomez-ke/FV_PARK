@@ -1,0 +1,1953 @@
+{
+  "phase": "SPEC-02-red-recurso-layout",
+  "cadastral_reference_20": "12114A002001050000QP",
+  "crs_metric": "EPSG:25830",
+  "parcel_geojson_path": "data/processed/parcel_12114A002001050000QP_epsg25830.geojson",
+  "setbacks": {
+    "crs": "EPSG:25830",
+    "phase1_gate1_verdict": "NO_GO",
+    "phase1_net_free_area_m2": 0.0,
+    "didactic_override_note": "El dictamen regulatorio vinculante de Fase 1 (Gate 1) permanece en NO_GO con 0.00 m² libres por catalogación forestal (IVM.Montes 100 % y subparcela 'b' PINAR MADERABLE) y sensibilidad ambiental MITECO máxima (GRAY_INDEX=0). Por instrucción expresa del estudio técnico-didáctico se calculan en EPSG:25830 los escenarios físicos B1 (retranqueo a linderos 5.0 m + viario 10.0 m sobre 12114A00209019 y Carretera de la Estación) y B2 (descuento adicional de la mancha forestal MFE25 ∪ MFE50).",
+    "cadastral_building_area_m2": 20.0,
+    "cadastral_building_note": "Catastro OVC DNPRC declara una construcción agraria de 20.0 m² (uso AGRARIO / INDUSTRIA NO FABRIL, año 1999). Sin embargo, el servicio WFS INSPIRE cp:CadastralParcel del Catastro únicamente entrega el contorno exterior de la parcela sin huella vectorial independiente de edificación, por lo que bajo política Zero-Hallucination no se resta una geometría inventada de B1/B2 y su implantación exacta deberá replantearse en levantamiento topográfico.",
+    "mfe25_overlap_area_m2": 1391.79,
+    "mfe50_overlap_area_m2": 1394.32,
+    "mfe_union_area_m2": 1458.55,
+    "scenario_b1": {
+      "scenario_id": "B1",
+      "scenario_name": "Escenario B1 (Retranqueo linderos 5.0 m + viario 10.0 m)",
+      "crs": "EPSG:25830",
+      "parcel_gross_area_m2": 6854.64,
+      "boundary_setback_m": 5.0,
+      "road_setback_m": 10.0,
+      "boundary_excluded_area_m2": 2569.38,
+      "road_excluded_area_m2": 125.49,
+      "mfe_forest_excluded_area_m2": 0.0,
+      "net_area_m2": 4159.77,
+      "net_area_ha": 0.415977,
+      "net_area_pct_of_parcel": 60.69,
+      "polygon_count": 1,
+      "is_empty": false,
+      "geojson_path": "data/processed/phase2_net_b1_epsg25830.geojson"
+    },
+    "scenario_b2": {
+      "scenario_id": "B2",
+      "scenario_name": "Escenario B2 (B1 menos mancha forestal MFE25 ∪ MFE50)",
+      "crs": "EPSG:25830",
+      "parcel_gross_area_m2": 6854.64,
+      "boundary_setback_m": 5.0,
+      "road_setback_m": 10.0,
+      "boundary_excluded_area_m2": 2569.38,
+      "road_excluded_area_m2": 125.49,
+      "mfe_forest_excluded_area_m2": 662.99,
+      "net_area_m2": 3496.78,
+      "net_area_ha": 0.349678,
+      "net_area_pct_of_parcel": 51.01,
+      "polygon_count": 1,
+      "is_empty": false,
+      "geojson_path": "data/processed/phase2_net_b2_epsg25830.geojson"
+    },
+    "setbacks_geojson_path": "data/processed/phase2_setbacks_epsg25830.geojson"
+  },
+  "layout_comparison": {
+    "crs": "EPSG:25830",
+    "solstice_design_shading": {
+      "latitude_deg": 39.945692,
+      "date_label": "21 de diciembre (solsticio de invierno)",
+      "solar_window_start_h": 9.0,
+      "solar_window_end_h": 15.0,
+      "min_solar_altitude_deg": 14.002551160587371,
+      "noon_solar_altitude_deg": 26.614307999999998,
+      "table_chord_m": 4.576,
+      "tilt_deg": 28.0,
+      "min_pitch_m": 10.446302122177993,
+      "max_gcr_no_shading": 0.4380497468367237
+    },
+    "solstice_optimal_shading_ref": null,
+    "scenarios": [
+      {
+        "layout_id": "B1_FIXED",
+        "envelope_scenario": "B1",
+        "structure_type": "FIXED_SOUTH_2V",
+        "crs": "EPSG:25830",
+        "module_model_reference": "Utility 580 Wp (144 half-cell, 2.278 x 1.134 m)",
+        "module_power_wp": 580.0,
+        "modules_per_table": 14,
+        "modules_per_string": 14,
+        "tilt_deg": 28.0,
+        "azimuth_deg": 180.0,
+        "tracker_max_tilt_deg": null,
+        "pitch_m": 10.45,
+        "gcr": 0.4378947368421053,
+        "backtracking_critical_angle_deg": null,
+        "ct_pad_placed": true,
+        "ct_pad_area_m2": 24.0,
+        "n_tables": 31,
+        "n_strings": 31,
+        "n_modules": 434,
+        "power_kwp": 251.72,
+        "power_mwp": 0.25172,
+        "power_kwac": 209.7667,
+        "power_mwac": 0.209767,
+        "dc_ac_ratio": 1.2,
+        "table_footprint_area_m2": 1009.28,
+        "usable_envelope_area_m2": 4135.77,
+        "usable_envelope_area_ha": 0.413577,
+        "power_density_mwp_per_ha": 0.6086,
+        "all_tables_within_envelope": true,
+        "geojson_path": "data/processed/phase2_layout_b1_fixed_epsg25830.geojson"
+      },
+      {
+        "layout_id": "B1_TRACKER",
+        "envelope_scenario": "B1",
+        "structure_type": "TRACKER_1AX_NS_1V",
+        "crs": "EPSG:25830",
+        "module_model_reference": "Utility 580 Wp (144 half-cell, 2.278 x 1.134 m)",
+        "module_power_wp": 580.0,
+        "modules_per_table": 14,
+        "modules_per_string": 14,
+        "tilt_deg": 0.0,
+        "azimuth_deg": 180.0,
+        "tracker_max_tilt_deg": 55.0,
+        "pitch_m": 5.994736842105263,
+        "gcr": 0.38,
+        "backtracking_critical_angle_deg": 67.6663173421947,
+        "ct_pad_placed": true,
+        "ct_pad_area_m2": 24.0,
+        "n_tables": 31,
+        "n_strings": 31,
+        "n_modules": 434,
+        "power_kwp": 251.72,
+        "power_mwp": 0.25172,
+        "power_kwac": 209.7667,
+        "power_mwac": 0.209767,
+        "dc_ac_ratio": 1.2,
+        "table_footprint_area_m2": 1139.49,
+        "usable_envelope_area_m2": 4135.77,
+        "usable_envelope_area_ha": 0.413577,
+        "power_density_mwp_per_ha": 0.6086,
+        "all_tables_within_envelope": true,
+        "geojson_path": "data/processed/phase2_layout_b1_tracker_epsg25830.geojson"
+      },
+      {
+        "layout_id": "B2_FIXED",
+        "envelope_scenario": "B2",
+        "structure_type": "FIXED_SOUTH_2V",
+        "crs": "EPSG:25830",
+        "module_model_reference": "Utility 580 Wp (144 half-cell, 2.278 x 1.134 m)",
+        "module_power_wp": 580.0,
+        "modules_per_table": 14,
+        "modules_per_string": 14,
+        "tilt_deg": 28.0,
+        "azimuth_deg": 180.0,
+        "tracker_max_tilt_deg": null,
+        "pitch_m": 10.45,
+        "gcr": 0.4378947368421053,
+        "backtracking_critical_angle_deg": null,
+        "ct_pad_placed": true,
+        "ct_pad_area_m2": 24.0,
+        "n_tables": 25,
+        "n_strings": 25,
+        "n_modules": 350,
+        "power_kwp": 203.0,
+        "power_mwp": 0.203,
+        "power_kwac": 169.1667,
+        "power_mwac": 0.169167,
+        "dc_ac_ratio": 1.2,
+        "table_footprint_area_m2": 813.93,
+        "usable_envelope_area_m2": 3472.78,
+        "usable_envelope_area_ha": 0.347278,
+        "power_density_mwp_per_ha": 0.5845,
+        "all_tables_within_envelope": true,
+        "geojson_path": "data/processed/phase2_layout_b2_fixed_epsg25830.geojson"
+      },
+      {
+        "layout_id": "B2_TRACKER",
+        "envelope_scenario": "B2",
+        "structure_type": "TRACKER_1AX_NS_1V",
+        "crs": "EPSG:25830",
+        "module_model_reference": "Utility 580 Wp (144 half-cell, 2.278 x 1.134 m)",
+        "module_power_wp": 580.0,
+        "modules_per_table": 14,
+        "modules_per_string": 14,
+        "tilt_deg": 0.0,
+        "azimuth_deg": 180.0,
+        "tracker_max_tilt_deg": 55.0,
+        "pitch_m": 5.994736842105263,
+        "gcr": 0.38,
+        "backtracking_critical_angle_deg": 67.6663173421947,
+        "ct_pad_placed": true,
+        "ct_pad_area_m2": 24.0,
+        "n_tables": 26,
+        "n_strings": 26,
+        "n_modules": 364,
+        "power_kwp": 211.12,
+        "power_mwp": 0.21112,
+        "power_kwac": 175.9333,
+        "power_mwac": 0.175933,
+        "dc_ac_ratio": 1.2,
+        "table_footprint_area_m2": 955.7,
+        "usable_envelope_area_m2": 3472.78,
+        "usable_envelope_area_ha": 0.347278,
+        "power_density_mwp_per_ha": 0.6079,
+        "all_tables_within_envelope": true,
+        "geojson_path": "data/processed/phase2_layout_b2_tracker_epsg25830.geojson"
+      }
+    ],
+    "recommended_layout_id": "B2_TRACKER",
+    "recommendation_note": "Se recomienda B2_TRACKER (211.12 kWp / 26 mesas / 364 módulos): prioriza la envolvente B2 respetuosa con la mancha forestal MFE y maximiza la potencia pico instalable dentro de B2."
+  },
+  "solar_resource": {
+    "latitude_deg": 39.945692,
+    "longitude_deg": -0.68103,
+    "elevation_pvgis_m": 915.0,
+    "radiation_db": "PVGIS-SARAH3",
+    "fixed_optimal": {
+      "config_id": "fixed_optimal",
+      "mounting_type": "fixed",
+      "radiation_db": "PVGIS-SARAH3",
+      "slope_deg": 38.0,
+      "azimuth_deg": -4.0,
+      "e_y_kwh_kwp": 1603.26,
+      "h_i_y_kwh_m2": 2049.77,
+      "sd_y_kwh_kwp": 58.0,
+      "loss_aoi_pct": -2.62,
+      "loss_spectral_pct": 0.65,
+      "loss_temp_irrad_pct": -7.21,
+      "loss_total_pct": -21.78,
+      "monthly": [
+        {
+          "month": 1,
+          "e_m_kwh_kwp": 121.37,
+          "h_i_m_kwh_m2": 145.68,
+          "sd_m_kwh_kwp": 17.06
+        },
+        {
+          "month": 2,
+          "e_m_kwh_kwp": 118.65,
+          "h_i_m_kwh_m2": 144.6,
+          "sd_m_kwh_kwp": 16.73
+        },
+        {
+          "month": 3,
+          "e_m_kwh_kwp": 137.48,
+          "h_i_m_kwh_m2": 171.27,
+          "sd_m_kwh_kwp": 21.76
+        },
+        {
+          "month": 4,
+          "e_m_kwh_kwp": 135.83,
+          "h_i_m_kwh_m2": 173.08,
+          "sd_m_kwh_kwp": 16.43
+        },
+        {
+          "month": 5,
+          "e_m_kwh_kwp": 147.02,
+          "h_i_m_kwh_m2": 191.12,
+          "sd_m_kwh_kwp": 12.89
+        },
+        {
+          "month": 6,
+          "e_m_kwh_kwp": 148.49,
+          "h_i_m_kwh_m2": 198.0,
+          "sd_m_kwh_kwp": 9.0
+        },
+        {
+          "month": 7,
+          "e_m_kwh_kwp": 158.6,
+          "h_i_m_kwh_m2": 214.49,
+          "sd_m_kwh_kwp": 6.46
+        },
+        {
+          "month": 8,
+          "e_m_kwh_kwp": 151.62,
+          "h_i_m_kwh_m2": 203.23,
+          "sd_m_kwh_kwp": 8.92
+        },
+        {
+          "month": 9,
+          "e_m_kwh_kwp": 132.05,
+          "h_i_m_kwh_m2": 173.05,
+          "sd_m_kwh_kwp": 8.65
+        },
+        {
+          "month": 10,
+          "e_m_kwh_kwp": 127.06,
+          "h_i_m_kwh_m2": 161.82,
+          "sd_m_kwh_kwp": 13.98
+        },
+        {
+          "month": 11,
+          "e_m_kwh_kwp": 111.7,
+          "h_i_m_kwh_m2": 136.73,
+          "sd_m_kwh_kwp": 16.28
+        },
+        {
+          "month": 12,
+          "e_m_kwh_kwp": 113.38,
+          "h_i_m_kwh_m2": 136.7,
+          "sd_m_kwh_kwp": 11.46
+        }
+      ]
+    },
+    "fixed_design": {
+      "config_id": "fixed_design",
+      "mounting_type": "fixed",
+      "radiation_db": "PVGIS-SARAH3",
+      "slope_deg": 28.0,
+      "azimuth_deg": 0.0,
+      "e_y_kwh_kwp": 1582.93,
+      "h_i_y_kwh_m2": 2026.72,
+      "sd_y_kwh_kwp": 55.36,
+      "loss_aoi_pct": -2.73,
+      "loss_spectral_pct": 0.62,
+      "loss_temp_irrad_pct": -7.2,
+      "loss_total_pct": -21.9,
+      "monthly": [
+        {
+          "month": 1,
+          "e_m_kwh_kwp": 110.44,
+          "h_i_m_kwh_m2": 132.52,
+          "sd_m_kwh_kwp": 15.2
+        },
+        {
+          "month": 2,
+          "e_m_kwh_kwp": 111.55,
+          "h_i_m_kwh_m2": 135.8,
+          "sd_m_kwh_kwp": 15.27
+        },
+        {
+          "month": 3,
+          "e_m_kwh_kwp": 134.26,
+          "h_i_m_kwh_m2": 167.1,
+          "sd_m_kwh_kwp": 20.86
+        },
+        {
+          "month": 4,
+          "e_m_kwh_kwp": 137.41,
+          "h_i_m_kwh_m2": 174.88,
+          "sd_m_kwh_kwp": 16.45
+        },
+        {
+          "month": 5,
+          "e_m_kwh_kwp": 152.99,
+          "h_i_m_kwh_m2": 198.73,
+          "sd_m_kwh_kwp": 13.62
+        },
+        {
+          "month": 6,
+          "e_m_kwh_kwp": 156.71,
+          "h_i_m_kwh_m2": 208.92,
+          "sd_m_kwh_kwp": 9.57
+        },
+        {
+          "month": 7,
+          "e_m_kwh_kwp": 166.59,
+          "h_i_m_kwh_m2": 225.36,
+          "sd_m_kwh_kwp": 6.9
+        },
+        {
+          "month": 8,
+          "e_m_kwh_kwp": 155.39,
+          "h_i_m_kwh_m2": 208.14,
+          "sd_m_kwh_kwp": 9.05
+        },
+        {
+          "month": 9,
+          "e_m_kwh_kwp": 130.83,
+          "h_i_m_kwh_m2": 171.24,
+          "sd_m_kwh_kwp": 8.49
+        },
+        {
+          "month": 10,
+          "e_m_kwh_kwp": 121.4,
+          "h_i_m_kwh_m2": 154.48,
+          "sd_m_kwh_kwp": 12.85
+        },
+        {
+          "month": 11,
+          "e_m_kwh_kwp": 102.99,
+          "h_i_m_kwh_m2": 126.07,
+          "sd_m_kwh_kwp": 14.55
+        },
+        {
+          "month": 12,
+          "e_m_kwh_kwp": 102.37,
+          "h_i_m_kwh_m2": 123.48,
+          "sd_m_kwh_kwp": 10.05
+        }
+      ]
+    },
+    "tracker_1axis": {
+      "config_id": "tracker_1axis",
+      "mounting_type": "inclined_axis",
+      "radiation_db": "PVGIS-SARAH3",
+      "slope_deg": 0.0,
+      "azimuth_deg": null,
+      "e_y_kwh_kwp": 1919.42,
+      "h_i_y_kwh_m2": 2429.15,
+      "sd_y_kwh_kwp": 68.9,
+      "loss_aoi_pct": -1.71,
+      "loss_spectral_pct": 0.53,
+      "loss_temp_irrad_pct": -7.02,
+      "loss_total_pct": -20.98,
+      "monthly": [
+        {
+          "month": 1,
+          "e_m_kwh_kwp": 106.06,
+          "h_i_m_kwh_m2": 125.35,
+          "sd_m_kwh_kwp": 14.68
+        },
+        {
+          "month": 2,
+          "e_m_kwh_kwp": 118.1,
+          "h_i_m_kwh_m2": 141.05,
+          "sd_m_kwh_kwp": 16.64
+        },
+        {
+          "month": 3,
+          "e_m_kwh_kwp": 157.25,
+          "h_i_m_kwh_m2": 191.84,
+          "sd_m_kwh_kwp": 26.43
+        },
+        {
+          "month": 4,
+          "e_m_kwh_kwp": 175.75,
+          "h_i_m_kwh_m2": 219.87,
+          "sd_m_kwh_kwp": 22.55
+        },
+        {
+          "month": 5,
+          "e_m_kwh_kwp": 209.53,
+          "h_i_m_kwh_m2": 268.0,
+          "sd_m_kwh_kwp": 21.98
+        },
+        {
+          "month": 6,
+          "e_m_kwh_kwp": 220.81,
+          "h_i_m_kwh_m2": 290.04,
+          "sd_m_kwh_kwp": 14.71
+        },
+        {
+          "month": 7,
+          "e_m_kwh_kwp": 233.62,
+          "h_i_m_kwh_m2": 311.52,
+          "sd_m_kwh_kwp": 13.19
+        },
+        {
+          "month": 8,
+          "e_m_kwh_kwp": 208.06,
+          "h_i_m_kwh_m2": 274.2,
+          "sd_m_kwh_kwp": 14.62
+        },
+        {
+          "month": 9,
+          "e_m_kwh_kwp": 159.23,
+          "h_i_m_kwh_m2": 204.45,
+          "sd_m_kwh_kwp": 11.06
+        },
+        {
+          "month": 10,
+          "e_m_kwh_kwp": 133.16,
+          "h_i_m_kwh_m2": 166.05,
+          "sd_m_kwh_kwp": 15.0
+        },
+        {
+          "month": 11,
+          "e_m_kwh_kwp": 102.45,
+          "h_i_m_kwh_m2": 123.21,
+          "sd_m_kwh_kwp": 14.18
+        },
+        {
+          "month": 12,
+          "e_m_kwh_kwp": 95.4,
+          "h_i_m_kwh_m2": 113.56,
+          "sd_m_kwh_kwp": 9.33
+        }
+      ]
+    },
+    "mrcalc_ghi": {
+      "variable_name": "GHI",
+      "years_count": 19,
+      "start_year": 2005,
+      "end_year": 2023,
+      "mean_kwh_m2_yr": 1723.6715789473683,
+      "std_kwh_m2_yr": 51.62294798323256,
+      "std_pct": 2.9949410672976495,
+      "min_kwh_m2_yr": 1634.47,
+      "max_kwh_m2_yr": 1822.44
+    },
+    "mrcalc_gii_opt": {
+      "variable_name": "GII_opt",
+      "years_count": 19,
+      "start_year": 2005,
+      "end_year": 2023,
+      "mean_kwh_m2_yr": 2047.7394736842111,
+      "std_kwh_m2_yr": 75.39774616979865,
+      "std_pct": 3.681998962209096,
+      "min_kwh_m2_yr": 1941.76,
+      "max_kwh_m2_yr": 2185.09
+    },
+    "mrcalc_gii_design": {
+      "variable_name": "GII_design",
+      "years_count": 19,
+      "start_year": 2005,
+      "end_year": 2023,
+      "mean_kwh_m2_yr": 2026.7210526315791,
+      "std_kwh_m2_yr": 71.81466198909655,
+      "std_pct": 3.543391523754559,
+      "min_kwh_m2_yr": 1921.0900000000001,
+      "max_kwh_m2_yr": 2159.52
+    },
+    "mrcalc_dni": {
+      "variable_name": "DNI",
+      "years_count": 19,
+      "start_year": 2005,
+      "end_year": 2023,
+      "mean_kwh_m2_yr": 2026.61,
+      "std_kwh_m2_yr": 107.81121643358303,
+      "std_pct": 5.319781133695336,
+      "min_kwh_m2_yr": 1855.93,
+      "max_kwh_m2_yr": 2240.99
+    },
+    "horizon_points_count": 49,
+    "horizon_max_deg": 5.0,
+    "horizon_mean_deg": 2.330612244897959,
+    "horizon_profile": [
+      {
+        "azimuth_deg": -180.0,
+        "horizon_height_deg": 4.2
+      },
+      {
+        "azimuth_deg": -172.5,
+        "horizon_height_deg": 4.6
+      },
+      {
+        "azimuth_deg": -165.0,
+        "horizon_height_deg": 4.2
+      },
+      {
+        "azimuth_deg": -157.5,
+        "horizon_height_deg": 3.8
+      },
+      {
+        "azimuth_deg": -150.0,
+        "horizon_height_deg": 3.4
+      },
+      {
+        "azimuth_deg": -142.5,
+        "horizon_height_deg": 3.8
+      },
+      {
+        "azimuth_deg": -135.0,
+        "horizon_height_deg": 3.4
+      },
+      {
+        "azimuth_deg": -127.5,
+        "horizon_height_deg": 1.9
+      },
+      {
+        "azimuth_deg": -120.0,
+        "horizon_height_deg": 1.1
+      },
+      {
+        "azimuth_deg": -112.5,
+        "horizon_height_deg": 0.8
+      },
+      {
+        "azimuth_deg": -105.0,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -97.5,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -90.0,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -82.5,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -75.0,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -67.5,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -60.0,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -52.5,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -45.0,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -37.5,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -30.0,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -22.5,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -15.0,
+        "horizon_height_deg": 0.0
+      },
+      {
+        "azimuth_deg": -7.5,
+        "horizon_height_deg": 0.4
+      },
+      {
+        "azimuth_deg": 0.0,
+        "horizon_height_deg": 0.4
+      },
+      {
+        "azimuth_deg": 7.5,
+        "horizon_height_deg": 0.8
+      },
+      {
+        "azimuth_deg": 15.0,
+        "horizon_height_deg": 0.8
+      },
+      {
+        "azimuth_deg": 22.5,
+        "horizon_height_deg": 1.5
+      },
+      {
+        "azimuth_deg": 30.0,
+        "horizon_height_deg": 1.9
+      },
+      {
+        "azimuth_deg": 37.5,
+        "horizon_height_deg": 1.9
+      },
+      {
+        "azimuth_deg": 45.0,
+        "horizon_height_deg": 1.5
+      },
+      {
+        "azimuth_deg": 52.5,
+        "horizon_height_deg": 2.7
+      },
+      {
+        "azimuth_deg": 60.0,
+        "horizon_height_deg": 3.1
+      },
+      {
+        "azimuth_deg": 67.5,
+        "horizon_height_deg": 3.8
+      },
+      {
+        "azimuth_deg": 75.0,
+        "horizon_height_deg": 3.4
+      },
+      {
+        "azimuth_deg": 82.5,
+        "horizon_height_deg": 3.8
+      },
+      {
+        "azimuth_deg": 90.0,
+        "horizon_height_deg": 4.2
+      },
+      {
+        "azimuth_deg": 97.5,
+        "horizon_height_deg": 5.0
+      },
+      {
+        "azimuth_deg": 105.0,
+        "horizon_height_deg": 4.6
+      },
+      {
+        "azimuth_deg": 112.5,
+        "horizon_height_deg": 3.8
+      },
+      {
+        "azimuth_deg": 120.0,
+        "horizon_height_deg": 4.2
+      },
+      {
+        "azimuth_deg": 127.5,
+        "horizon_height_deg": 4.6
+      },
+      {
+        "azimuth_deg": 135.0,
+        "horizon_height_deg": 4.2
+      },
+      {
+        "azimuth_deg": 142.5,
+        "horizon_height_deg": 4.6
+      },
+      {
+        "azimuth_deg": 150.0,
+        "horizon_height_deg": 3.8
+      },
+      {
+        "azimuth_deg": 157.5,
+        "horizon_height_deg": 5.0
+      },
+      {
+        "azimuth_deg": 165.0,
+        "horizon_height_deg": 4.6
+      },
+      {
+        "azimuth_deg": 172.5,
+        "horizon_height_deg": 4.2
+      },
+      {
+        "azimuth_deg": 180.0,
+        "horizon_height_deg": 4.2
+      }
+    ],
+    "tmy_hours_count": 8760,
+    "tmy_file_path": "data/raw/phase2/pvgis/pvgis_tmy_8760h.json",
+    "raw_artifacts": [
+      {
+        "layer_key": "pvgis_pvcalc_fixed_optimal",
+        "layer_name": "PVGIS v5.3 PVcalc Fixed Optimal",
+        "source_agency": "PVGIS_JRC",
+        "service_type": "REST_JSON",
+        "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc",
+        "raw_file_path": "data/raw/phase2/pvgis/pvgis_pvcalc_fixed_optimal.json",
+        "sha256": "a68ad2776722d4bfadc0c8a619f01cb0b898fd26121156820f58941a0bf67ba5",
+        "downloaded_at_utc": "2026-11-20T09:17:07.797156+00:00",
+        "http_status": 200,
+        "feature_count": 12
+      },
+      {
+        "layer_key": "pvgis_pvcalc_fixed_design",
+        "layer_name": "PVGIS v5.3 PVcalc Fixed Design",
+        "source_agency": "PVGIS_JRC",
+        "service_type": "REST_JSON",
+        "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc",
+        "raw_file_path": "data/raw/phase2/pvgis/pvgis_pvcalc_fixed_design.json",
+        "sha256": "1e5aed2912a1bf75e6ea983864792de2dd14635ea2687438e693f24ba6d24041",
+        "downloaded_at_utc": "2026-11-20T09:17:08.618812+00:00",
+        "http_status": 200,
+        "feature_count": 12
+      },
+      {
+        "layer_key": "pvgis_pvcalc_tracker_1axis",
+        "layer_name": "PVGIS v5.3 PVcalc Tracker 1-Axis",
+        "source_agency": "PVGIS_JRC",
+        "service_type": "REST_JSON",
+        "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc",
+        "raw_file_path": "data/raw/phase2/pvgis/pvgis_pvcalc_tracker_1axis.json",
+        "sha256": "c73f97798a913fa0b34e72238f53e2675937dadd011ffa54ee8211ebf44ac183",
+        "downloaded_at_utc": "2026-11-20T09:17:09.463939+00:00",
+        "http_status": 200,
+        "feature_count": 12
+      },
+      {
+        "layer_key": "pvgis_mrcalc_2005_2023",
+        "layer_name": "PVGIS v5.3 MRcalc 2005-2023",
+        "source_agency": "PVGIS_JRC",
+        "service_type": "REST_JSON",
+        "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/MRcalc",
+        "raw_file_path": "data/raw/phase2/pvgis/pvgis_mrcalc_2005_2023.json",
+        "sha256": "ed1c9df9cc495523fb5a8d01fb33d944b0d2ffdab64d067c852a89e8df045323",
+        "downloaded_at_utc": "2026-11-20T09:17:10.502526+00:00",
+        "http_status": 200,
+        "feature_count": 228
+      },
+      {
+        "layer_key": "pvgis_printhorizon",
+        "layer_name": "PVGIS v5.3 Horizon Profile DEM",
+        "source_agency": "PVGIS_JRC",
+        "service_type": "REST_JSON",
+        "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/printhorizon",
+        "raw_file_path": "data/raw/phase2/pvgis/pvgis_printhorizon.json",
+        "sha256": "7abdc8e9ffb7b00a4b91c621a44272ac96c8b7c19c41d151feb27cb37fbf8fb2",
+        "downloaded_at_utc": "2026-11-20T09:17:11.227113+00:00",
+        "http_status": 200,
+        "feature_count": 49
+      },
+      {
+        "layer_key": "pvgis_tmy_8760h",
+        "layer_name": "PVGIS v5.3 TMY 8760h",
+        "source_agency": "PVGIS_JRC",
+        "service_type": "REST_JSON",
+        "endpoint_url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy",
+        "raw_file_path": "data/raw/phase2/pvgis/pvgis_tmy_8760h.json",
+        "sha256": "9380ca4e10545d7c1bb0873e579662d7bd7f7b180c7daf377b25170a8037c16c",
+        "downloaded_at_utc": "2026-11-20T09:17:12.946081+00:00",
+        "http_status": 200,
+        "feature_count": 8760
+      }
+    ]
+  },
+  "grid_and_evacuation": {
+    "crs": "EPSG:25830",
+    "osm_search_radius_m": 15000.0,
+    "gva_search_radius_m": 20000.0,
+    "osm_substations_count": 5,
+    "osm_at_lines_count": 3,
+    "osm_mt_lines_cables_count": 40,
+    "gva_fv_counts_by_stage": {
+      "Tramitacion": 12,
+      "LocalizacionExpedientes": 6,
+      "Desestimadas": 2,
+      "Explotacion": 2
+    },
+    "nearest_osm_substation": {
+      "source": "OSM",
+      "asset_category": "substation",
+      "stage_or_tag": "power=substation",
+      "name": "Subestación El Campo",
+      "voltage_kv": 220.0,
+      "power_mw": null,
+      "distance_m": 4708.858
+    },
+    "nearest_osm_at_line": {
+      "source": "OSM",
+      "asset_category": "line_at",
+      "stage_or_tag": "power=line",
+      "name": null,
+      "voltage_kv": 220.0,
+      "power_mw": null,
+      "distance_m": 4758.756
+    },
+    "nearest_osm_mt_line": {
+      "source": "OSM",
+      "asset_category": "line_mt",
+      "stage_or_tag": "power=minor_line",
+      "name": null,
+      "voltage_kv": null,
+      "power_mw": null,
+      "distance_m": 3004.087
+    },
+    "nearest_gva_substation": {
+      "source": "GVA_2601",
+      "asset_category": "substation",
+      "stage_or_tag": "Tramitacion",
+      "name": "SET MUELA",
+      "voltage_kv": null,
+      "power_mw": null,
+      "distance_m": 12706.071
+    },
+    "nearest_gva_line": {
+      "source": "GVA_2601",
+      "asset_category": "line_mt",
+      "stage_or_tag": "Tramitacion",
+      "name": "VALENTIA EDETANOTUM FV3",
+      "voltage_kv": 30.0,
+      "power_mw": null,
+      "distance_m": 10219.018
+    },
+    "nearest_gva_expedientes": [
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "LocalizacionExpedientes",
+        "name": "PARQUE SOLAR LA LAGUNA",
+        "voltage_kv": null,
+        "power_mw": null,
+        "distance_m": 3345.221
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "Desestimadas",
+        "name": "PARQUE SOLAR LA LAGUNA",
+        "voltage_kv": null,
+        "power_mw": 16.0,
+        "distance_m": 3445.221
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "LocalizacionExpedientes",
+        "name": "PFV Viver",
+        "voltage_kv": null,
+        "power_mw": null,
+        "distance_m": 3979.446
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "Explotacion",
+        "name": "PFV Viver",
+        "voltage_kv": null,
+        "power_mw": 1.0,
+        "distance_m": 4078.956
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "LocalizacionExpedientes",
+        "name": "PFV MARBRUMAU",
+        "voltage_kv": null,
+        "power_mw": null,
+        "distance_m": 5300.242
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "Desestimadas",
+        "name": "PFV MARBRUMAU",
+        "voltage_kv": null,
+        "power_mw": 47.5,
+        "distance_m": 5399.923
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "LocalizacionExpedientes",
+        "name": "VALENTIA EDETANOTUM FV3",
+        "voltage_kv": null,
+        "power_mw": null,
+        "distance_m": 10119.05
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "Tramitacion",
+        "name": "VALENTIA EDETANOTUM FV3",
+        "voltage_kv": null,
+        "power_mw": null,
+        "distance_m": 12022.936
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "Tramitacion",
+        "name": "VALENTIA EDETANOTUM FV3",
+        "voltage_kv": null,
+        "power_mw": 200.0,
+        "distance_m": 12083.865
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "LocalizacionExpedientes",
+        "name": "PFV ALTURA III",
+        "voltage_kv": null,
+        "power_mw": null,
+        "distance_m": 14952.437
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "Tramitacion",
+        "name": "PFV ALTURA III",
+        "voltage_kv": null,
+        "power_mw": null,
+        "distance_m": 15036.02
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "Tramitacion",
+        "name": "PF ALTURA III",
+        "voltage_kv": null,
+        "power_mw": 0.99,
+        "distance_m": 15052.058
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "LocalizacionExpedientes",
+        "name": "PFV Alcublas",
+        "voltage_kv": null,
+        "power_mw": null,
+        "distance_m": 15381.642
+      },
+      {
+        "source": "GVA_2601",
+        "asset_category": "pv_plant",
+        "stage_or_tag": "Explotacion",
+        "name": "PFV Alcublas",
+        "voltage_kv": null,
+        "power_mw": 2.076,
+        "distance_m": 15481.369
+      }
+    ],
+    "distribution_operator": "i-DE Redes Eléctricas Inteligentes (Iberdrola Distribución)",
+    "transmission_operator": "Red Eléctrica de España (REE)",
+    "capacity_status": "CONSULTA_PORTAL_REQUERIDA",
+    "available_capacity_mw": null,
+    "capacity_note": "Sin fichero oficial local de capacidad en data/raw/phase2/capacity/. Política Zero-Hallucination: available_capacity_mw=None. Requiere consulta en portal oficial de i-DE Redes Eléctricas Inteligentes (distribución MT) o Red Eléctrica de España - REE (transporte AT) conforme al RD 1183/2020 y la Circular 1/2021 de la CNMC.",
+    "evacuation_mt_option": {
+      "option_id": "MT_DISTRIBUTION",
+      "target_description": "Línea MT OSM way/362296924",
+      "target_voltage_kv": null,
+      "line_length_m": 3004.087,
+      "corridor_buffer_m": 5.0,
+      "corridor_area_m2": 30119.288,
+      "exceeds_phase1_2km_buffer": true,
+      "crossed_phase1_layers": [
+        "Montes Públicos y Catalogados",
+        "Mapa Forestal de España MFE25 (Usos Forestales)",
+        "ms:Planeamiento.Clasificacion",
+        "ms:Planeamiento.Zonificacion",
+        "ms:IVM.Montes",
+        "ms:IVR.Montes",
+        "forestal/MapServer/25 (Montes Conselleria)",
+        "forestal/MapServer/41 (MFE50 Forestal)",
+        "ordenacion_territorial/MapServer/3 (Red de Cauces PATRICOVA)",
+        "ms:IVM.PaisajePol",
+        "Vial (track)",
+        "Vial: Camino de Monleón (unclassified)",
+        "Vial: Pista Aguamala (track)",
+        "Vial: grade3 (track)"
+      ],
+      "crosses_canada_de_benabal_band": false,
+      "crosses_rn2000": false,
+      "crosses_forest_ivm_or_mfe": true,
+      "required_crossing_permits": [
+        "Autorización forestal / ocupación de monte (Ley 3/1993 Forestal CV / PATFOR)",
+        "Compatibilidad urbanística en Suelo No Urbanizable Protegido (LOTUP / Ayuntamiento)",
+        "Autorización de cruzamiento de cauces / compatibilidad PATRICOVA",
+        "Informe de integración paisajística / patrimonio o conectividad territorial",
+        "Autorización de cruzamiento de carretera / dominio público viario (titular de la vía)",
+        "Ampliación de inventario ambiental/territorial más allá del radio de 2.000 m de Fase 1 (Zero-Hallucination)"
+      ]
+    },
+    "evacuation_at_option": {
+      "option_id": "AT_SUBSTATION",
+      "target_description": "Subestación OSM Subestación El Campo (220 kV)",
+      "target_voltage_kv": 220.0,
+      "line_length_m": 4708.858,
+      "corridor_buffer_m": 5.0,
+      "corridor_area_m2": 47166.994,
+      "exceeds_phase1_2km_buffer": true,
+      "crossed_phase1_layers": [
+        "Vía Pecuaria: Colada de Monleon",
+        "Cañada de Benabal",
+        "Indicador Exclusión Fotovoltaica MITECO",
+        "Red Natura 2000 (LIC/ZEC/ZEPA)",
+        "Montes Públicos y Catalogados",
+        "Mapa Forestal de España MFE25 (Usos Forestales)",
+        "Red General de Vías Pecuarias (IEPNB)",
+        "Vías Pecuarias Comunitat Valenciana (ICV MapServer/9)",
+        "ms:Planeamiento.Clasificacion",
+        "ms:Planeamiento.Zonificacion",
+        "ms:IVM.Montes",
+        "ms:IVR.Montes",
+        "forestal/MapServer/25 (Montes Conselleria)",
+        "forestal/MapServer/41 (MFE50 Forestal)",
+        "ms:IVM.RN2000",
+        "Vial: Cañada de Benabal (track)",
+        "Vial: Vía Verde Ojos Negros (path)",
+        "Vial: grade3 (track)"
+      ],
+      "crosses_canada_de_benabal_band": true,
+      "crosses_rn2000": true,
+      "crosses_forest_ivm_or_mfe": true,
+      "required_crossing_permits": [
+        "Autorización de cruzamiento de Vía Pecuaria (Ley 3/2014 CV)",
+        "Autorización de ocupación/cruzamiento de Vía Pecuaria (Cañada de Benabal, Ley 3/2014 CV)",
+        "Evaluación ambiental / compatibilidad con espacio o indicador MITECO",
+        "Evaluación de repercusiones sobre Red Natura 2000 (Art. 46 Ley 42/2007)",
+        "Autorización forestal / ocupación de monte (Ley 3/1993 Forestal CV / PATFOR)",
+        "Compatibilidad urbanística en Suelo No Urbanizable Protegido (LOTUP / Ayuntamiento)",
+        "Autorización de cruzamiento de carretera / dominio público viario (titular de la vía)",
+        "Ampliación de inventario ambiental/territorial más allá del radio de 2.000 m de Fase 1 (Zero-Hallucination)"
+      ]
+    },
+    "grid_infra_geojson_path": "data/processed/phase2_grid_infra_epsg25830.geojson",
+    "gva_fv_geojson_path": "data/processed/phase2_gva_fv_epsg25830.geojson",
+    "evacuation_corridor_geojson_path": "data/processed/phase2_evacuation_corridor_epsg25830.geojson",
+    "raw_artifacts": [
+      {
+        "layer_key": "osm_tile_r0_c0",
+        "layer_name": "OSM map.json r0_c0",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r0_c0.json",
+        "sha256": "c907b6ee7d27578735c274407e50cdd95dfa3cdec18226ee8d60967f03b185e7",
+        "downloaded_at_utc": "2026-11-20T09:19:39.251634+00:00",
+        "http_status": 200,
+        "feature_count": 20407
+      },
+      {
+        "layer_key": "osm_tile_r0_c1",
+        "layer_name": "OSM map.json r0_c1",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r0_c1.json",
+        "sha256": "1973bfabf26abe150f897c88b8320aec1efc73e88edfcaaf1ab23792f78b6147",
+        "downloaded_at_utc": "2026-11-20T09:19:40.389913+00:00",
+        "http_status": 200,
+        "feature_count": 15396
+      },
+      {
+        "layer_key": "osm_tile_r0_c2",
+        "layer_name": "OSM map.json r0_c2",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r0_c2.json",
+        "sha256": "3027c73a0c7c8ae9881fe60ed7b77adbc54c9f56521db486e0364f1efcdbe5f0",
+        "downloaded_at_utc": "2026-11-20T09:19:41.668190+00:00",
+        "http_status": 200,
+        "feature_count": 15619
+      },
+      {
+        "layer_key": "osm_tile_r0_c3",
+        "layer_name": "OSM map.json r0_c3",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r0_c3.json",
+        "sha256": "2438f98e3d0d60e1bf45815d87faaeed67353ff55cb84aaa8219cbc26b9854da",
+        "downloaded_at_utc": "2026-11-20T09:19:42.880929+00:00",
+        "http_status": 200,
+        "feature_count": 15852
+      },
+      {
+        "layer_key": "osm_tile_r0_c4",
+        "layer_name": "OSM map.json r0_c4",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r0_c4.json",
+        "sha256": "8928819c53b66d6b484ef8ee126c727a17ff244404404ed4c8d47ebe09e233e7",
+        "downloaded_at_utc": "2026-11-20T09:19:45.153178+00:00",
+        "http_status": 200,
+        "feature_count": 26356
+      },
+      {
+        "layer_key": "osm_tile_r1_c0",
+        "layer_name": "OSM map.json r1_c0",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r1_c0.json",
+        "sha256": "e813c351ad056afc5877ba099b00227f95db16cf043a10d6751e31cb524255af",
+        "downloaded_at_utc": "2026-11-20T09:19:46.157519+00:00",
+        "http_status": 200,
+        "feature_count": 10650
+      },
+      {
+        "layer_key": "osm_tile_r1_c1",
+        "layer_name": "OSM map.json r1_c1",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r1_c1.json",
+        "sha256": "3a12a6f9415d791e815d6ff94a6d7ef5df57942d1a355534f8126a4c6ed36ec1",
+        "downloaded_at_utc": "2026-11-20T09:19:47.505990+00:00",
+        "http_status": 200,
+        "feature_count": 19245
+      },
+      {
+        "layer_key": "osm_tile_r1_c2",
+        "layer_name": "OSM map.json r1_c2",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r1_c2.json",
+        "sha256": "760d15bea80e300c8fa18446763763a0b58fd8a0bfdf53761531bd8a2e269025",
+        "downloaded_at_utc": "2026-11-20T09:19:48.887008+00:00",
+        "http_status": 200,
+        "feature_count": 21692
+      },
+      {
+        "layer_key": "osm_tile_r1_c3",
+        "layer_name": "OSM map.json r1_c3",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r1_c3.json",
+        "sha256": "95f52456d2486e8f8d0aef37ecf9c0e5bd10f2527314543a3372991ae1f014ac",
+        "downloaded_at_utc": "2026-11-20T09:19:51.840741+00:00",
+        "http_status": 200,
+        "feature_count": 38233
+      },
+      {
+        "layer_key": "osm_tile_r1_c4",
+        "layer_name": "OSM map.json r1_c4",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r1_c4.json",
+        "sha256": "9ac693b2aea3c073da1a25cf01684f1745c473d0e21ed1453c5f0fab31e5f3b5",
+        "downloaded_at_utc": "2026-11-20T09:19:54.212214+00:00",
+        "http_status": 200,
+        "feature_count": 31448
+      },
+      {
+        "layer_key": "osm_tile_r2_c0",
+        "layer_name": "OSM map.json r2_c0",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r2_c0.json",
+        "sha256": "3312315af7d2a5228eac1c32f7fd13947a31a9a067b15baa7a431eb53c86405a",
+        "downloaded_at_utc": "2026-11-20T09:19:55.353050+00:00",
+        "http_status": 200,
+        "feature_count": 14354
+      },
+      {
+        "layer_key": "osm_tile_r2_c1",
+        "layer_name": "OSM map.json r2_c1",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r2_c1.json",
+        "sha256": "c39f385981a654b4069d1423651dc188750f15d068a7c17cc2639598dbcce414",
+        "downloaded_at_utc": "2026-11-20T09:19:56.507666+00:00",
+        "http_status": 200,
+        "feature_count": 13123
+      },
+      {
+        "layer_key": "osm_tile_r2_c2",
+        "layer_name": "OSM map.json r2_c2",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r2_c2.json",
+        "sha256": "2d7cdb7b0f1bbcdeada45b212af673996921a3a7d32700feab8851dd4f4f3d23",
+        "downloaded_at_utc": "2026-11-20T09:19:57.719182+00:00",
+        "http_status": 200,
+        "feature_count": 11285
+      },
+      {
+        "layer_key": "osm_tile_r2_c3",
+        "layer_name": "OSM map.json r2_c3",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r2_c3.json",
+        "sha256": "92691432a26cf2f453f4bdb42b99fa4e28620dcef06578d5ff09cfdd0afd4efd",
+        "downloaded_at_utc": "2026-11-20T09:19:59.152002+00:00",
+        "http_status": 200,
+        "feature_count": 17642
+      },
+      {
+        "layer_key": "osm_tile_r2_c4",
+        "layer_name": "OSM map.json r2_c4",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r2_c4.json",
+        "sha256": "c3fb30131c04c9ccf1b9d12082efdba660ee6a63df729ae4c2730d8e8a1cd571",
+        "downloaded_at_utc": "2026-11-20T09:20:00.880565+00:00",
+        "http_status": 200,
+        "feature_count": 23617
+      },
+      {
+        "layer_key": "osm_tile_r3_c0",
+        "layer_name": "OSM map.json r3_c0",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r3_c0.json",
+        "sha256": "3d4cd2784e6d3ca76b40ab71098b452cc48898720618b04bdef9413c7b12e946",
+        "downloaded_at_utc": "2026-11-20T09:20:02.094750+00:00",
+        "http_status": 200,
+        "feature_count": 14377
+      },
+      {
+        "layer_key": "osm_tile_r3_c1",
+        "layer_name": "OSM map.json r3_c1",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r3_c1.json",
+        "sha256": "acf31e9316fe12f4ea9e6f8ae723a12b1849ccb4e246180c6e5f57bc9d8e3088",
+        "downloaded_at_utc": "2026-11-20T09:20:03.100085+00:00",
+        "http_status": 200,
+        "feature_count": 8793
+      },
+      {
+        "layer_key": "osm_tile_r3_c2",
+        "layer_name": "OSM map.json r3_c2",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r3_c2.json",
+        "sha256": "7dee7865db819384a16fbc4fc0b3428b92e96531f24a259dc666fd94e9dd2e0e",
+        "downloaded_at_utc": "2026-11-20T09:20:04.384657+00:00",
+        "http_status": 200,
+        "feature_count": 12680
+      },
+      {
+        "layer_key": "osm_tile_r3_c3",
+        "layer_name": "OSM map.json r3_c3",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r3_c3.json",
+        "sha256": "2886875ac594e1d3bc54e3911c9d5beda93f583f7b3f985e8aedaf8dfb5c17d0",
+        "downloaded_at_utc": "2026-11-20T09:20:05.814878+00:00",
+        "http_status": 200,
+        "feature_count": 18787
+      },
+      {
+        "layer_key": "osm_tile_r3_c4",
+        "layer_name": "OSM map.json r3_c4",
+        "source_agency": "OSM",
+        "service_type": "OSM_MAP_JSON",
+        "endpoint_url": "https://api.openstreetmap.org/api/0.6/map.json",
+        "raw_file_path": "data/raw/phase2/osm/osm_tile_r3_c4.json",
+        "sha256": "cd96e233fd2579ef0afafe94ee1981f9aa567e35aff163db9de479858f5cde0a",
+        "downloaded_at_utc": "2026-11-20T09:20:08.118777+00:00",
+        "http_status": 200,
+        "feature_count": 30598
+      },
+      {
+        "layer_key": "gva_2601_capabilities",
+        "layer_name": "WFS 2601_Fotovoltaicas GetCapabilities",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_CAPABILITIES",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_2601_capabilities.xml",
+        "sha256": "79408dcac00eaa7fffcf7b0fd5643debae850041acbda07468db48b8d9a9fea6",
+        "downloaded_at_utc": "2026-11-20T09:20:12.125122+00:00",
+        "http_status": 200,
+        "feature_count": 45
+      },
+      {
+        "layer_key": "Desestimadas_Vallado_OtrasAAPP",
+        "layer_name": "Desestimadas.Vallado.OtrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Desestimadas_Vallado_OtrasAAPP.gml",
+        "sha256": "8ca01a6c95fc7f50d9f3b03a7b896347cc0f895c08b0efbd5c3fc5d1a29110e6",
+        "downloaded_at_utc": "2026-11-20T09:20:13.068862+00:00",
+        "http_status": 200,
+        "feature_count": 1
+      },
+      {
+        "layer_key": "Desestimadas_Vallado_GVA",
+        "layer_name": "Desestimadas.Vallado.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Desestimadas_Vallado_GVA.gml",
+        "sha256": "022f79fa92a0c18b262105bf9a356397e923f10a0eeb855cdf4efbeedc98c16d",
+        "downloaded_at_utc": "2026-11-20T09:20:14.003886+00:00",
+        "http_status": 200,
+        "feature_count": 3
+      },
+      {
+        "layer_key": "Explotacion_ApoyosLineasAereas_GVA",
+        "layer_name": "Explotacion.ApoyosLineasAereas.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Explotacion_ApoyosLineasAereas_GVA.gml",
+        "sha256": "82fc304d7f8897759f6334f408aa90d73f7ae2344fc04cbf95b7a764768f726f",
+        "downloaded_at_utc": "2026-11-20T09:20:14.809928+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "Explotacion_LineasEvacuacion_GVA",
+        "layer_name": "Explotacion.LineasEvacuacion.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Explotacion_LineasEvacuacion_GVA.gml",
+        "sha256": "1bfdf90d1db2a79626a8e79a6f004efc7e6f2ea92284de260fdb81f589ce30d7",
+        "downloaded_at_utc": "2026-11-20T09:20:15.678146+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "Explotacion_Subestaciones_GVA",
+        "layer_name": "Explotacion.Subestaciones.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Explotacion_Subestaciones_GVA.gml",
+        "sha256": "3dbfe332b23370d1b6a849acd3932a9b027c1c110511a7588ed39e3fb9c9e44c",
+        "downloaded_at_utc": "2026-11-20T09:20:16.621636+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "Explotacion_CentroSeccionMedida_GVA",
+        "layer_name": "Explotacion.CentroSeccionMedida.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Explotacion_CentroSeccionMedida_GVA.gml",
+        "sha256": "86ec69291db50c8ef9762fd7ce35152c561fc4477d64ece057662a3320dd8d8c",
+        "downloaded_at_utc": "2026-11-20T09:20:17.788767+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "Explotacion_Vallado_GVA",
+        "layer_name": "Explotacion.Vallado.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Explotacion_Vallado_GVA.gml",
+        "sha256": "cf249f6877c4ebd3206abc7c07f237e3a37e263b2b13925bd5d97447aa65eea9",
+        "downloaded_at_utc": "2026-11-20T09:20:18.633103+00:00",
+        "http_status": 200,
+        "feature_count": 3
+      },
+      {
+        "layer_key": "Explotacion_ParcelasCatastrales_GVA",
+        "layer_name": "Explotacion.ParcelasCatastrales.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Explotacion_ParcelasCatastrales_GVA.gml",
+        "sha256": "0674828b9490dad80ba22eba47b88a6560a5f941d2546eea94dc16dfdf32ed2e",
+        "downloaded_at_utc": "2026-11-20T09:20:19.508561+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_ApoyosLineasAereas_otrasAAPP",
+        "layer_name": "AAConstruccion.ApoyosLineasAereas.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_ApoyosLineasAereas_otrasAAPP.gml",
+        "sha256": "002a99f2bf74406f3fc5cd9abe2efc8409bb5f0558838a9b2a3f83e1fed99e9c",
+        "downloaded_at_utc": "2026-11-20T09:20:20.696653+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_ApoyosLineasAereas_GVA",
+        "layer_name": "AAConstruccion.ApoyosLineasAereas.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_ApoyosLineasAereas_GVA.gml",
+        "sha256": "fd760f8217d8f5bc56d7a3f53d46a18259fc4da8bdd58b757b3b3e20f736e595",
+        "downloaded_at_utc": "2026-11-20T09:20:21.887186+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_LineasEvacuacion_otrasAAPP",
+        "layer_name": "AAConstruccion.LineasEvacuacion.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_LineasEvacuacion_otrasAAPP.gml",
+        "sha256": "a5455badfedff51f5ad2f81b2a24ef2d39dc68c54f029c21c94b52d95d516c2c",
+        "downloaded_at_utc": "2026-11-20T09:20:22.865978+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_LineasEvacuacion_GVA",
+        "layer_name": "AAConstruccion.LineasEvacuacion.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_LineasEvacuacion_GVA.gml",
+        "sha256": "1df9a4514a0244140214ee98cc434dac3543c32f57ea19a04bcfe37f3677d1b3",
+        "downloaded_at_utc": "2026-11-20T09:20:23.696837+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_Subestaciones_otrasAAPP",
+        "layer_name": "AAConstruccion.Subestaciones.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_Subestaciones_otrasAAPP.gml",
+        "sha256": "a805cd45ff8a2af7e8d4cc9046f9a6459259d44e2403010d39aa1302a6422994",
+        "downloaded_at_utc": "2026-11-20T09:20:24.790869+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_Subestaciones_GVA",
+        "layer_name": "AAConstruccion.Subestaciones.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_Subestaciones_GVA.gml",
+        "sha256": "5f16e2c6fcd7c3e9f84b3091400ff7569d35e546050a0e5aeee86bcc6e344345",
+        "downloaded_at_utc": "2026-11-20T09:20:25.594660+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_CentroSeccionMedida_otrasAAPP",
+        "layer_name": "AAConstruccion.CentroSeccionMedida.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_CentroSeccionMedida_otrasAAPP.gml",
+        "sha256": "b03d90851c2d639e3a5dd4a908ac0dbc495646525214fcf649dbc58b261202d8",
+        "downloaded_at_utc": "2026-11-20T09:20:26.407446+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_CentroSeccionMedida_GVA",
+        "layer_name": "AAConstruccion.CentroSeccionMedida.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_CentroSeccionMedida_GVA.gml",
+        "sha256": "e2aba74198297ed1512629bfce20fa1bf65f3ae9ff71c3edb96c97bacf4cccc4",
+        "downloaded_at_utc": "2026-11-20T09:20:27.276170+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAContruccion_Vallado_otrasAAPP",
+        "layer_name": "AAContruccion.Vallado.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAContruccion_Vallado_otrasAAPP.gml",
+        "sha256": "512833d6ac48b6dcbdef0da28b31d744688ce87fde4c5ba423b677d0ee7c57b6",
+        "downloaded_at_utc": "2026-11-20T09:20:28.142637+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAContruccion_Vallado_GVA",
+        "layer_name": "AAContruccion.Vallado.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAContruccion_Vallado_GVA.gml",
+        "sha256": "9aaeeabddcf43df00dba3ba009c83fb4206d5ac0e28881c0434d6bea48a88f35",
+        "downloaded_at_utc": "2026-11-20T09:20:29.133625+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_ParcelasCatastrales_otrasAAPP",
+        "layer_name": "AAConstruccion.ParcelasCatastrales.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_ParcelasCatastrales_otrasAAPP.gml",
+        "sha256": "37361845228ff6c7fed84103f184d22d941192574acfe995f19b85b0611fedc3",
+        "downloaded_at_utc": "2026-11-20T09:20:29.949186+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAConstruccion_ParcelasCatastrales_GVA",
+        "layer_name": "AAConstruccion.ParcelasCatastrales.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAConstruccion_ParcelasCatastrales_GVA.gml",
+        "sha256": "03a4ae95fd5c8acfab7af08e2ffcd0316bab68836db5a5161aad1a595cbb3a89",
+        "downloaded_at_utc": "2026-11-20T09:20:30.719922+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_ApoyosLineasAereas_otrasAAPP",
+        "layer_name": "AAPrevia.ApoyosLineasAereas.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_ApoyosLineasAereas_otrasAAPP.gml",
+        "sha256": "752544893dc1ac7152f17aeecc0f9d1b9225545de5647f091ac5766da12b0d92",
+        "downloaded_at_utc": "2026-11-20T09:20:31.492097+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_ApoyosLineasAereas_GVA",
+        "layer_name": "AAPrevia.ApoyosLineasAereas.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_ApoyosLineasAereas_GVA.gml",
+        "sha256": "935591f3e50e14d3f169fe9b770b58e169c8db7412c658dbd73abf1c3abc1ee8",
+        "downloaded_at_utc": "2026-11-20T09:20:32.464113+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_LineasEvacuacion_otrasAAPP",
+        "layer_name": "AAPrevia.LineasEvacuacion.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_LineasEvacuacion_otrasAAPP.gml",
+        "sha256": "a72661c95555ecb9bc82e4005101260c6a9e5d461f55fbfc751d18c6da11bca2",
+        "downloaded_at_utc": "2026-11-20T09:20:34.033849+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_LineasEvacuacion_GVA",
+        "layer_name": "AAPrevia.LineasEvacuacion.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_LineasEvacuacion_GVA.gml",
+        "sha256": "9cd2cc37386526585a2190853fde83383f02e6a27b7f11f1144bfcb42e9ebdb0",
+        "downloaded_at_utc": "2026-11-20T09:20:35.078793+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_Subestaciones_otrasAAPP",
+        "layer_name": "AAPrevia.Subestaciones.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_Subestaciones_otrasAAPP.gml",
+        "sha256": "b374735843c4c9b165abecbff801d719b82cf530d9bf3c2ef6f63f804c6209e5",
+        "downloaded_at_utc": "2026-11-20T09:20:36.271055+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_Subestaciones_GVA",
+        "layer_name": "AAPrevia.Subestaciones.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_Subestaciones_GVA.gml",
+        "sha256": "18cd473d1a3011fc968477748bd8f42137d76d2d9bfdec0a7952d9c4331be2ca",
+        "downloaded_at_utc": "2026-11-20T09:20:37.243906+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_CentroSeccionMedida_otrasAAPP",
+        "layer_name": "AAPrevia.CentroSeccionMedida.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_CentroSeccionMedida_otrasAAPP.gml",
+        "sha256": "0313771055490f63d037ba71079656465188948221cf2c5666808082dc6978c2",
+        "downloaded_at_utc": "2026-11-20T09:20:38.080512+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_CentroSeccionMedida_GVA",
+        "layer_name": "AAPrevia.CentroSeccionMedida.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_CentroSeccionMedida_GVA.gml",
+        "sha256": "be78d83879370668ed552c50d018e577b548c040524bed2479613e6bf59b32f4",
+        "downloaded_at_utc": "2026-11-20T09:20:39.427684+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_Vallado_otrasAAPP",
+        "layer_name": "AAPrevia.Vallado.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_Vallado_otrasAAPP.gml",
+        "sha256": "99facd5bfc46ead808f79f156192c40f35b5407551b9158fa6283a3b740b4e0a",
+        "downloaded_at_utc": "2026-11-20T09:20:40.689480+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_Vallado_GVA",
+        "layer_name": "AAPrevia.Vallado.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_Vallado_GVA.gml",
+        "sha256": "7d270b3bfd61e8b231e88b5d978b27bdc9eff23c52bad6c03c638574f91b879d",
+        "downloaded_at_utc": "2026-11-20T09:20:41.613497+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_ParcelasCatastrales_otrasAAPP",
+        "layer_name": "AAPrevia.ParcelasCatastrales.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_ParcelasCatastrales_otrasAAPP.gml",
+        "sha256": "7c5ec113091655de7823cad088d40a8a3391337967b9b295a505b80bfad0aaff",
+        "downloaded_at_utc": "2026-11-20T09:20:42.532456+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "AAPrevia_ParcelasCatastrales_GVA",
+        "layer_name": "AAPrevia.ParcelasCatastrales.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_AAPrevia_ParcelasCatastrales_GVA.gml",
+        "sha256": "10e3251d51877de3a8aa095aa095c2d06710d22ae2f3df7ee0d3d1e6d19f3210",
+        "downloaded_at_utc": "2026-11-20T09:20:43.556613+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "Tramitacion_ApoyosLineasAereas_otrasAAPP",
+        "layer_name": "Tramitacion.ApoyosLineasAereas.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_ApoyosLineasAereas_otrasAAPP.gml",
+        "sha256": "0ad9f1adafa0b3781e1dc4777183d84c00a3f2c3735ed8d53e3000a18ed9f246",
+        "downloaded_at_utc": "2026-11-20T09:20:44.378735+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "Tramitacion_ApoyosLineasAereas_GVA",
+        "layer_name": "Tramitacion.ApoyosLineasAereas.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_ApoyosLineasAereas_GVA.gml",
+        "sha256": "b34cfb6d5eb2334769027c37b0f9993ee61648a868f933da432744ae874002b2",
+        "downloaded_at_utc": "2026-11-20T09:20:44.933986+00:00",
+        "http_status": 200,
+        "feature_count": 0
+      },
+      {
+        "layer_key": "Tramitacion_LineasEvacuacion_otrasAAPP",
+        "layer_name": "Tramitacion.LineasEvacuacion.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_LineasEvacuacion_otrasAAPP.gml",
+        "sha256": "84008d41b3d2ae9e910883d374963a44b12eff67bcc02c499e56c9b1673b5f06",
+        "downloaded_at_utc": "2026-11-20T09:20:46.057971+00:00",
+        "http_status": 200,
+        "feature_count": 3
+      },
+      {
+        "layer_key": "Tramitacion_LineasEvacuacion_GVA",
+        "layer_name": "Tramitacion.LineasEvacuacion.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_LineasEvacuacion_GVA.gml",
+        "sha256": "4d7f90c2cf3a62ff866c941578c227a5f6807f4f975b7095398955010c11732a",
+        "downloaded_at_utc": "2026-11-20T09:20:47.100589+00:00",
+        "http_status": 200,
+        "feature_count": 6
+      },
+      {
+        "layer_key": "Tramitacion_Subestaciones_otrasAAPP",
+        "layer_name": "Tramitacion.Subestaciones.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_Subestaciones_otrasAAPP.gml",
+        "sha256": "e34249ffe16952758a081f8840eb0078e9c677283795d0a7d76679b6742c45ad",
+        "downloaded_at_utc": "2026-11-20T09:20:48.119573+00:00",
+        "http_status": 200,
+        "feature_count": 2
+      },
+      {
+        "layer_key": "Tramitacion_Subestaciones_GVA",
+        "layer_name": "Tramitacion.Subestaciones.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_Subestaciones_GVA.gml",
+        "sha256": "5befac06f1a8a67137dc30726a2ad401393c77fa357e3afc4a08ca28cf7eab22",
+        "downloaded_at_utc": "2026-11-20T09:20:49.105788+00:00",
+        "http_status": 200,
+        "feature_count": 2
+      },
+      {
+        "layer_key": "Tramitacion_CentroSeccionMedida_otrasAAPP",
+        "layer_name": "Tramitacion.CentroSeccionMedida.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_CentroSeccionMedida_otrasAAPP.gml",
+        "sha256": "347107908df597e4eebe3e43d3c7e95879ffc462838fee371110e05e912f1bfa",
+        "downloaded_at_utc": "2026-11-20T09:20:49.964920+00:00",
+        "http_status": 200,
+        "feature_count": 1
+      },
+      {
+        "layer_key": "Tramitacion_CentroSeccionMedida_GVA",
+        "layer_name": "Tramitacion.CentroSeccionMedida.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_CentroSeccionMedida_GVA.gml",
+        "sha256": "7fb6d5f98846f68187151b33040e5f65fc53eb1e2a8ddadefd0811938ad1d4ed",
+        "downloaded_at_utc": "2026-11-20T09:20:50.801352+00:00",
+        "http_status": 200,
+        "feature_count": 2
+      },
+      {
+        "layer_key": "Tramitacion_Vallado_otrasAAPP",
+        "layer_name": "Tramitacion.Vallado.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_Vallado_otrasAAPP.gml",
+        "sha256": "ab4ccb06781e340e043931f9e8ebb96fc6624c65e0a649ffe4a2a1d29e9db4e8",
+        "downloaded_at_utc": "2026-11-20T09:20:52.083072+00:00",
+        "http_status": 200,
+        "feature_count": 1
+      },
+      {
+        "layer_key": "Tramitacion_Vallado_GVA",
+        "layer_name": "Tramitacion.Vallado.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_Vallado_GVA.gml",
+        "sha256": "09f3cd0d5c63fbae5a6c09d9365b1ff409314a4cd186f1abacf675901f3c3b6b",
+        "downloaded_at_utc": "2026-11-20T09:20:52.932049+00:00",
+        "http_status": 200,
+        "feature_count": 3
+      },
+      {
+        "layer_key": "Tramitacion_ParcelasCatastrales_otrasAAPP",
+        "layer_name": "Tramitacion.ParcelasCatastrales.otrasAAPP",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_ParcelasCatastrales_otrasAAPP.gml",
+        "sha256": "cf08339946e778299e4f38b9b9aa57ddbcc77b0d2807d65795b40648b105558e",
+        "downloaded_at_utc": "2026-11-20T09:20:53.913836+00:00",
+        "http_status": 200,
+        "feature_count": 1
+      },
+      {
+        "layer_key": "Tramitacion_ParcelasCatastrales_GVA",
+        "layer_name": "Tramitacion.ParcelasCatastrales.GVA",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_Tramitacion_ParcelasCatastrales_GVA.gml",
+        "sha256": "f5c4b243c6dad81510f55fd4c87dd9793abf15b187a5334f1ddf8b49c0b88453",
+        "downloaded_at_utc": "2026-11-20T09:20:54.700582+00:00",
+        "http_status": 200,
+        "feature_count": 3
+      },
+      {
+        "layer_key": "LocalizacionExpedientes",
+        "layer_name": "LocalizacionExpedientes",
+        "source_agency": "GVA_ICV",
+        "service_type": "WFS_GML",
+        "endpoint_url": "https://terramapas.icv.gva.es/2601_Fotovoltaicas",
+        "raw_file_path": "data/raw/phase2/gva_fv/wfs_LocalizacionExpedientes.gml",
+        "sha256": "ffae0488a9c0efac5c80fcafee56110978d5861ae22b64d5c1d2f354a45f54c1",
+        "downloaded_at_utc": "2026-11-20T09:20:55.704978+00:00",
+        "http_status": 200,
+        "feature_count": 12
+      }
+    ]
+  },
+  "preliminary_energy_estimates": [
+    {
+      "layout_id": "B1_FIXED",
+      "power_kwp": 251.72,
+      "power_kwac": 209.7667,
+      "specific_yield_kwh_kwp_yr": 1582.93,
+      "annual_energy_mwh_yr": 398.4551396,
+      "capacity_factor_pct": 18.06997716894977,
+      "interannual_sigma_pct": 3.543391523754559
+    },
+    {
+      "layout_id": "B1_TRACKER",
+      "power_kwp": 251.72,
+      "power_kwac": 209.7667,
+      "specific_yield_kwh_kwp_yr": 1919.42,
+      "annual_energy_mwh_yr": 483.15640240000005,
+      "capacity_factor_pct": 21.91118721461187,
+      "interannual_sigma_pct": 3.681998962209096
+    },
+    {
+      "layout_id": "B2_FIXED",
+      "power_kwp": 203.0,
+      "power_kwac": 169.1667,
+      "specific_yield_kwh_kwp_yr": 1582.93,
+      "annual_energy_mwh_yr": 321.33479000000005,
+      "capacity_factor_pct": 18.069977168949773,
+      "interannual_sigma_pct": 3.543391523754559
+    },
+    {
+      "layout_id": "B2_TRACKER",
+      "power_kwp": 211.12,
+      "power_kwac": 175.9333,
+      "specific_yield_kwh_kwp_yr": 1919.42,
+      "annual_energy_mwh_yr": 405.22795040000005,
+      "capacity_factor_pct": 21.911187214611875,
+      "interannual_sigma_pct": 3.681998962209096
+    }
+  ],
+  "gate2": {
+    "inherited_phase1_verdict": "NO_GO",
+    "inherited_phase1_net_free_area_m2": 0.0,
+    "technical_phase2_verdict": "CONDICIONADO",
+    "overall_verdict": "NO_GO",
+    "criteria": [
+      {
+        "criterion_name": "Capacidad de Implantación tras Retranqueos (B1/B2)",
+        "verdict": "CONDICIONADO",
+        "measured_value": "Máx.: 251.72 kWp (B1_FIXED) | Recomendado (B2_TRACKER): 211.12 kWp (0.1759 MWac)",
+        "threshold_reference": "GO >= 500 kWp | CONDICIONADO (0, 500) kWp | NO_GO <= 0 kWp",
+        "justification": "La potencia máxima encajada tras retranqueos es 251.72 kWp (B1_FIXED) y la opción recomendada (B2_TRACKER) alcanza 211.12 kWp (0.1759 MWac), inferior al umbral óptimo utility-scale de 500 kWp (escala reducida / autoconsumo / agrupación con parcelas colindantes)."
+      },
+      {
+        "criterion_name": "Recurso Solar Oficial (PVGIS v5.3)",
+        "verdict": "GO",
+        "measured_value": "1919.42 kWh/kWp/año (tracker_1axis) | H(i)_y: 2429.15 kWh/m²/año",
+        "threshold_reference": "GO >= 1500 kWh/kWp/año | CONDICIONADO 1300–1500 | NO_GO < 1300",
+        "justification": "Recurso solar oficial PVGIS (PVGIS-SARAH3) óptimo para seguidor 1 eje (tracker_1axis): 1919.42 kWh/kWp/año (>= 1500 kWh/kWp/año), con irradiación en plano 2429.15 kWh/m²/año."
+      },
+      {
+        "criterion_name": "Proximidad a Red Eléctrica (MT/AT)",
+        "verdict": "CONDICIONADO",
+        "measured_value": "MT: 3004.09 m | Subestación: 4708.86 m | AT: 4758.76 m",
+        "threshold_reference": "GO <= 1000 m (MT/Subest.) | CONDICIONADO MT <= 5000 m, Subest. <= 15000 m o AT sola <= 5000 m | NO_GO > 15000 m",
+        "justification": "Infraestructura eléctrica a distancia intermedia (MT: 3004.09 m <= 5000 m; Subestación: 4708.86 m <= 15000 m), con sobrecoste de línea de evacuación."
+      },
+      {
+        "criterion_name": "Impacto Ambiental/Territorial del Corredor de Evacuación",
+        "verdict": "CONDICIONADO",
+        "measured_value": "MT_DISTRIBUTION: 3004.09 m | Cruzamientos: 14 | >2 km Fase 1: Sí",
+        "threshold_reference": "GO: 0 cruzamientos en <= 2000 m | CONDICIONADO: cruzamientos o > 2.000 m | NO_GO: sin corredor o > 15000 m",
+        "justification": "Corredor principal MT_DISTRIBUTION (3004.09 m): intersecta 14 capa(s) territoriales/ambientales de Fase 1 y supera el radio cartográfico de 2000 m de Fase 1 (requiere ampliar inventario fuera de 2 km)."
+      },
+      {
+        "criterion_name": "Capacidad de Acceso a Red (i-DE / REE)",
+        "verdict": "CONDICIONADO",
+        "measured_value": "Estado: CONSULTA_PORTAL_REQUERIDA | Capacidad disp.: None | Requerida (B2_TRACKER): 0.1759 MWac",
+        "threshold_reference": "GO: VERIFICADA_ARCHIVO_LOCAL >= MWac | CONDICIONADO: CONSULTA_PORTAL_REQUERIDA | NO_GO: < MWac",
+        "justification": "Bajo política Zero-Hallucination no se asumen MW disponibles sin documento oficial local. Se requiere consulta formal de capacidad (0.1759 MWac) en portal de i-DE Redes Eléctricas Inteligentes (Iberdrola Distribución) o Red Eléctrica de España (REE) (RD 1183/2020 y Circular 1/2021 CNMC)."
+      }
+    ],
+    "recommended_technical_option": "B2_TRACKER",
+    "conditions_for_phase3": [
+      "Bloqueo heredado de Fase 1 (Gate 1 = NO_GO, 0.00 m² libres): cualquier implantación real exige levantar incompatibilidad forestal/MITECO o cambio de emplazamiento.",
+      "Criterio 1 (Escala 211.12 kWp < 500 kWp): evaluar agrupación con parcelas vecinas o encaje en autoconsumo / pequeña generación.",
+      "Criterio 3 (Proximidad red MT 3004.09 m / Subestación 4708.86 m): confirmar punto de entronque MT y presupuesto de línea de evacuación en Fase 3.",
+      "Criterio 4 (Corredor MT_DISTRIBUTION 3004 m): tramitar autorizaciones sectoriales de cruzamiento y ampliar inventario más allá de 2.000 m.",
+      "Criterio 5 (Capacidad i-DE/REE): consultar disponibilidad real para 0.1759 MWac en portal oficial de distribuidora/REE (RD 1183/2020).",
+      "Replanteo topográfico de la construcción agraria declarada en Catastro (20.0 m²) sin huella vectorial en WFS INSPIRE.",
+      "Fase 3: ejecutar simulación horaria (8.760 h) con pvlib usando TMY oficial y análisis P50/P75/P90 + financiero."
+    ],
+    "summary_explanation": "Veredicto Global Gate 2: NO_GO | Heredado Fase 1 (Gate 1): NO_GO (0.00 m² libres) | Dictamen Técnico Fase 2: CONDICIONADO. Opción técnica recomendada: B2_TRACKER (211.12 kWp / 0.1759 MWac, estimación preliminar 405.23 MWh/año). Criterios técnicos NO_GO (0): Ninguno. Criterios técnicos CONDICIONADO (4): Capacidad de Implantación tras Retranqueos (B1/B2), Proximidad a Red Eléctrica (MT/AT), Impacto Ambiental/Territorial del Corredor de Evacuación, Capacidad de Acceso a Red (i-DE / REE)."
+  },
+  "raw_manifest_path": "data/raw/phase2/manifest_phase2.json",
+  "interactive_map_html_path": "reports/maps/02_red_recurso_layout.html",
+  "didactic_report_md_path": "reports/02_informe_fase2.md"
+}

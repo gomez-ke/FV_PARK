@@ -3,7 +3,7 @@
   "harness_audit": {
     "agents_md_exists": true,
     "memory_md_exists": true,
-    "memory_md_line_count": 22,
+    "memory_md_line_count": 26,
     "cadastral_reference": "12114A002001050000QP",
     "crs_metric": "EPSG:25830",
     "crs_web": "EPSG:4326",

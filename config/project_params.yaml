@@ -20,3 +20,108 @@ financial_defaults:
   ppa_duration_years: 10
   ivpee_tax_rate: 0.07
   corporate_tax_rate: 0.25
+
+engineering_phase2:
+  module_model_reference: "Utility 580 Wp (144 half-cell, 2.278 x 1.134 m)"
+  module_power_wp: 580.0
+  module_length_m: 2.278
+  module_width_m: 1.134
+  module_gap_m: 0.02
+  modules_per_string: 14
+  fixed_structure_type: "FIXED_SOUTH_2V"
+  fixed_modules_per_table: 14
+  fixed_rows_per_table: 2
+  fixed_cols_per_table: 7
+  fixed_tilt_design_deg: 28.0
+  fixed_azimuth_deg: 180.0
+  solstice_window_start_h: 9.0
+  solstice_window_end_h: 15.0
+  tracker_structure_type: "TRACKER_1AX_NS_1V"
+  tracker_modules_per_table: 14
+  tracker_gcr: 0.38
+  tracker_max_tilt_deg: 55.0
+  tracker_axis_tilt_deg: 0.0
+  tracker_axis_azimuth_deg: 180.0
+  dc_ac_ratio_target: 1.20
+  ct_pad_width_m: 6.0
+  ct_pad_height_m: 4.0
+  inter_table_aisle_m: 1.0
+  pvgis_system_loss_pct: 14.0
+  pvgis_raddatabase: "PVGIS-SARAH3"
+  pvgis_start_year: 2005
+  pvgis_end_year: 2023
+  osm_search_radius_m: 15000.0
+  osm_max_tile_deg: 0.08
+  osm_min_tile_deg: 0.01
+  gva_fv_search_radius_m: 20000.0
+  corridor_buffer_m: 5.0
+  max_evacuation_corridor_m: 15000.0
+  optimal_power_kwp: 500.0
+  gate2_thresholds:
+    optimal_power_kwp: 500.0
+    optimal_specific_yield_kwh_kwp: 1500.0
+    min_acceptable_specific_yield_kwh_kwp: 1300.0
+    optimal_mt_distance_m: 1000.0
+    max_acceptable_mt_distance_m: 5000.0
+    max_acceptable_substation_distance_m: 15000.0
+    max_evacuation_corridor_m: 15000.0
+
+simulation_phase3:
+  allowed_layout_ids:
+    - "B2_FIXED"
+    - "B2_TRACKER"
+  discarded_layout_ids:
+    - "B1_FIXED"
+    - "B1_TRACKER"
+  reference_year_utc: 2019
+  solar_position_method: "nrel_numpy"
+  solar_time_offset_mode: "tmy_irradiance_offset"
+  fallback_time_offset_hours: 0.5
+  transposition_model: "perez"
+  albedo: 0.20
+  iam_model: "physical"
+  iam_physical_n: 1.526
+  iam_physical_k: 4.0
+  iam_physical_l: 0.002
+  iam_physical_n_ar: 1.29
+  iam_diffuse_factor: 0.97
+  temperature_model: "pvsyst_cell"
+  pvsyst_u_c: 25.0
+  pvsyst_u_v: 1.2
+  alpha_absorption: 0.90
+  module_efficiency_stc: 0.2245
+  gamma_pdc_per_c: -0.0030
+  wind_ref_height_m: 10.0
+  wind_module_height_m: 2.0
+  wind_shear_exponent: 0.143
+  losses_pct:
+    soiling_pct: 2.0
+    lid_pct: 1.0
+    mismatch_pct: 1.5
+    dc_wiring_pct: 1.5
+    inverter_efficiency_pct: 98.0
+    ac_wiring_pct: 0.5
+    transformer_loss_pct: 1.0
+    availability_loss_pct: 1.0
+  annual_degradation_pct: 0.45
+  uncertainty_pct:
+    sigma_satellite_data_pct: 3.0
+    sigma_transposition_pct: 1.5
+    sigma_pv_model_pct: 2.0
+    sigma_soiling_availability_pct: 1.5
+    sigma_degradation_pct: 0.5
+  gate3_thresholds:
+    optimal_specific_yield_kwh_kwp: 1500.0
+    min_acceptable_specific_yield_kwh_kwp: 1300.0
+    min_optimal_pr_pct: 78.0
+    max_optimal_pr_pct: 90.0
+    min_acceptable_pr_pct: 72.0
+    max_physical_pr_pct: 92.0
+    max_poa_pvgis_delta_go_pct: 5.0
+    max_poa_pvgis_delta_cond_pct: 10.0
+    max_yield_pvgis_delta_go_pct: 10.0
+    max_yield_pvgis_delta_cond_pct: 15.0
+    max_clipping_go_pct: 3.0
+    max_clipping_cond_pct: 6.0
+    max_sigma_total_go_pct: 7.0
+    max_sigma_total_cond_pct: 10.0
