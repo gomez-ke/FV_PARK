@@ -1,0 +1,144 @@
+{
+  "phase": "SPEC-04-modelo-financiero",
+  "cadastral_reference_20": "12114A002001050000QP",
+  "generated_at_utc": "2026-11-23T09:00:02.699397+00:00",
+  "total_artifacts": 17,
+  "artifacts": [
+    {
+      "artifact_key": "phase0_summary",
+      "role": "INPUT_PHASE0_PROCESSED",
+      "file_path": "data/processed/phase0_summary.json",
+      "sha256": "51a802b1d814df84131f49648fb5cfeb1570dd3b0ce95f80a2c8303293020a86",
+      "size_bytes": 6238,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase2_summary",
+      "role": "INPUT_PHASE2_PROCESSED",
+      "file_path": "data/processed/phase2_summary.json",
+      "sha256": "6f89c913f38ba3114543e8813bf1d6ee0553426e6d70a75c4127b41d1d1b806f",
+      "size_bytes": 76775,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase3_summary",
+      "role": "INPUT_PHASE3_PROCESSED",
+      "file_path": "data/processed/phase3_summary.json",
+      "sha256": "42f82a37297a9d85599c7d35f6eb4aac2a1c236a77d852e763d6a97bd8da5718",
+      "size_bytes": 66278,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "project_params_yaml",
+      "role": "INPUT_CONFIG",
+      "file_path": "config/project_params.yaml",
+      "sha256": "03707e7127cb1cf8cc4a9b00e6933a0ee1637290f514eb79130bef5833702608",
+      "size_bytes": 5736,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_fixed_ppa_p50",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_fixed_ppa_p50.csv",
+      "sha256": "130f30e6f29a1d37590ec2cfb8d06e08060f13da2ec1e2876e2d3e181bb11362",
+      "size_bytes": 12058,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_fixed_ppa_p90",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_fixed_ppa_p90.csv",
+      "sha256": "23de9ee011524b9def0ca1abfce683586f4c52a1fb33aa9ba64a4b80059fe99c",
+      "size_bytes": 12047,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_fixed_merchant_p50",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_fixed_merchant_p50.csv",
+      "sha256": "aec45062f948a9bbfe5bf7883fb3f623707a55a6d3b47f7a71aee9113d5b1a6d",
+      "size_bytes": 12170,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_fixed_merchant_p90",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_fixed_merchant_p90.csv",
+      "sha256": "bccd3a42bf122a5d7abac3d74b1a7fe477e0d0fd28bd3cd0a7f940d2f1a1de15",
+      "size_bytes": 12135,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_fixed_autoconsumo_p50",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_fixed_autoconsumo_p50.csv",
+      "sha256": "6d5efb98a1f8f79677b2188327de432c363059f3751972f70efb0331ffef2111",
+      "size_bytes": 12671,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_fixed_autoconsumo_p90",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_fixed_autoconsumo_p90.csv",
+      "sha256": "68958bc0f47e179398458bbe6879798ffe31a443363f508d8b6417526cfb1ae5",
+      "size_bytes": 12657,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_tracker_ppa_p50",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_tracker_ppa_p50.csv",
+      "sha256": "520a858c2b238184f4cbc1fa54b2c28222a5954f1ba3821b8af055e5654fd0ab",
+      "size_bytes": 11953,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_tracker_ppa_p90",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_tracker_ppa_p90.csv",
+      "sha256": "abd3a293e15ed1c31a47c48881a2294c9b1e3a2aedc8bc6cdd21306f426121d0",
+      "size_bytes": 11959,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_tracker_merchant_p50",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_tracker_merchant_p50.csv",
+      "sha256": "eca1f015e438c293aa34a296076d30fc8a98ad3785fe8726b6bc9168dfa3fb6b",
+      "size_bytes": 12069,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_tracker_merchant_p90",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_tracker_merchant_p90.csv",
+      "sha256": "3aaf30481484e43f8716a2682bf8ec2178af46d791c78aeaaf2aa5d246fe3960",
+      "size_bytes": 12092,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_tracker_autoconsumo_p50",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_tracker_autoconsumo_p50.csv",
+      "sha256": "95776a4c6af3f1db24016053665d67f10cdd9e6d642be2753abd64c4d302ceaf",
+      "size_bytes": 12770,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_cashflows_b2_tracker_autoconsumo_p90",
+      "role": "OUTPUT_CASHFLOW_CSV",
+      "file_path": "data/processed/phase4_cashflows_b2_tracker_autoconsumo_p90.csv",
+      "sha256": "30b72315bf3fbe022201e31b4e2f1e90f05a37fc669c5d8f7f3c41e0de7b4a97",
+      "size_bytes": 12762,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    },
+    {
+      "artifact_key": "phase4_montecarlo_samples",
+      "role": "OUTPUT_MONTECARLO_CSV",
+      "file_path": "data/processed/phase4_montecarlo_samples.csv",
+      "sha256": "8e7c8140e5b989c1d09f870cafc3dfff35701ec304e5a68ed8349186192feca5",
+      "size_bytes": 586247,
+      "verified_at_utc": "2026-11-23T09:00:02.699397+00:00"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "tornado_ppa": {
+    "layout_id": "B2_TRACKER",
+    "commercial_scenario": "PPA_10Y_MERCHANT_20Y",
+    "exceedance_level": "P50",
+    "delta_pct": 20.0,
+    "base_npv_eur": -338182.50534746423,
+    "items": [
+      {
+        "variable_key": "electricity_price",
+        "variable_label": "Precio electricidad (PPA / Merchant / Tarifa)",
+        "delta_pct": 20.0,
+        "base_npv_eur": -338182.50534746423,
+        "npv_low_input_eur": -382052.5272179087,
+        "npv_high_input_eur": -294312.4834770197,
+        "min_npv_eur": -382052.5272179087,
+        "max_npv_eur": -294312.4834770197,
+        "swing_eur": 87740.043740889
+      },
+      {
+        "variable_key": "annual_energy",
+        "variable_label": "Producción energética anual (30 años)",
+        "delta_pct": 20.0,
+        "base_npv_eur": -338182.50534746423,
+        "npv_low_input_eur": -382052.52721790876,
+        "npv_high_input_eur": -294312.4834770197,
+        "min_npv_eur": -382052.52721790876,
+        "max_npv_eur": -294312.4834770197,
+        "swing_eur": 87740.04374088906
+      },
+      {
+        "variable_key": "plant_capex",
+        "variable_label": "CAPEX planta EPC e ingeniería",
+        "delta_pct": 20.0,
+        "base_npv_eur": -338182.50534746423,
+        "npv_low_input_eur": -295041.89952866745,
+        "npv_high_input_eur": -381323.111166261,
+        "min_npv_eur": -381323.111166261,
+        "max_npv_eur": -295041.89952866745,
+        "swing_eur": 86281.21163759357
+      },
+      {
+        "variable_key": "evacuation_capex",
+        "variable_label": "CAPEX evacuación MT / acometida",
+        "delta_pct": 20.0,
+        "base_npv_eur": -338182.50534746423,
+        "npv_low_input_eur": -296013.9517874642,
+        "npv_high_input_eur": -380351.05890746415,
+        "min_npv_eur": -380351.05890746415,
+        "max_npv_eur": -296013.9517874642,
+        "swing_eur": 84337.10711999994
+      },
+      {
+        "variable_key": "opex",
+        "variable_label": "OPEX operativo anual",
+        "delta_pct": 20.0,
+        "base_npv_eur": -338182.50534746423,
+        "npv_low_input_eur": -311985.14178632357,
+        "npv_high_input_eur": -364379.86890860484,
+        "min_npv_eur": -364379.86890860484,
+        "max_npv_eur": -311985.14178632357,
+        "swing_eur": 52394.72712228127
+      },
+      {
+        "variable_key": "wacc",
+        "variable_label": "Tasa de descuento WACC",
+        "delta_pct": 20.0,
+        "base_npv_eur": -338182.50534746423,
+        "npv_low_input_eur": -326661.0477815583,
+        "npv_high_input_eur": -347343.49477717065,
+        "min_npv_eur": -347343.49477717065,
+        "max_npv_eur": -326661.0477815583,
+        "swing_eur": 20682.44699561235
+      }
+    ]
+  },
+  "tornado_autoconsumo": {
+    "layout_id": "B2_TRACKER",
+    "commercial_scenario": "AUTOCONSUMO_LOCAL",
+    "exceedance_level": "P50",
+    "delta_pct": 20.0,
+    "base_npv_eur": 150418.6076788297,
+    "items": [
+      {
+        "variable_key": "electricity_price",
+        "variable_label": "Precio electricidad (PPA / Merchant / Tarifa)",
+        "delta_pct": 20.0,
+        "base_npv_eur": 150418.6076788297,
+        "npv_low_input_eur": 63412.05466967978,
+        "npv_high_input_eur": 237425.16068797949,
+        "min_npv_eur": 63412.05466967978,
+        "max_npv_eur": 237425.16068797949,
+        "swing_eur": 174013.1060182997
+      },
+      {
+        "variable_key": "annual_energy",
+        "variable_label": "Producción energética anual (30 años)",
+        "delta_pct": 20.0,
+        "base_npv_eur": 150418.6076788297,
+        "npv_low_input_eur": 63412.05466967978,
+        "npv_high_input_eur": 237425.16068797949,
+        "min_npv_eur": 63412.05466967978,
+        "max_npv_eur": 237425.16068797949,
+        "swing_eur": 174013.1060182997
+      },
+      {
+        "variable_key": "wacc",
+        "variable_label": "Tasa de descuento WACC",
+        "delta_pct": 20.0,
+        "base_npv_eur": 150418.6076788297,
+        "npv_low_input_eur": 215824.83773224062,
+        "npv_high_input_eur": 99429.97472559488,
+        "min_npv_eur": 99429.97472559488,
+        "max_npv_eur": 215824.83773224062,
+        "swing_eur": 116394.86300664574
+      },
+      {
+        "variable_key": "plant_capex",
+        "variable_label": "CAPEX planta EPC e ingeniería",
+        "delta_pct": 20.0,
+        "base_npv_eur": 150418.6076788297,
+        "npv_low_input_eur": 188027.3324472598,
+        "npv_high_input_eur": 112809.8829103994,
+        "min_npv_eur": 112809.8829103994,
+        "max_npv_eur": 188027.3324472598,
+        "swing_eur": 75217.4495368604
+      },
+      {
+        "variable_key": "opex",
+        "variable_label": "OPEX operativo anual",
+        "delta_pct": 20.0,
+        "base_npv_eur": 150418.6076788297,
+        "npv_low_input_eur": 167471.01590382124,
+        "npv_high_input_eur": 133366.19945383805,
+        "min_npv_eur": 133366.19945383805,
+        "max_npv_eur": 167471.01590382124,
+        "swing_eur": 34104.81644998319
+      },
+      {
+        "variable_key": "evacuation_capex",
+        "variable_label": "CAPEX evacuación MT / acometida",
+        "delta_pct": 20.0,
+        "base_npv_eur": 150418.6076788297,
+        "npv_low_input_eur": 152680.3061587919,
+        "npv_high_input_eur": 148156.9091988675,
+        "min_npv_eur": 148156.9091988675,
+        "max_npv_eur": 152680.3061587919,
+        "swing_eur": 4523.396959924401
+      }
+    ]
+  },
+  "montecarlo_ppa": {
+    "layout_id": "B2_TRACKER",
+    "commercial_scenario": "PPA_10Y_MERCHANT_20Y",
+    "n_iterations": 5000,
+    "seed": 42,
+    "energy_sigma_used_pct": 4.266368933717558,
+    "price_sigma_pct": 15.0,
+    "npv_stats": {
+      "mean": -355148.54201300733,
+      "std": 44330.43089911911,
+      "p10": -412139.6042765146,
+      "p50": -354194.8291615421,
+      "p90": -299738.73310547153,
+      "min_val": -523535.6761172434,
+      "max_val": -192673.16300319543
+    },
+    "lcoe_stats": {
+      "mean": 126.95041052872003,
+      "std": 7.962924473491438,
+      "p10": 116.78380305961407,
+      "p50": 126.45915506907339,
+      "p90": 137.41960094142172,
+      "min_val": 104.20183671180703,
+      "max_val": 157.64750544910925
+    },
+    "irr_stats": {
+      "mean": -5.4354889454744155,
+      "std": 2.81858781557582,
+      "p10": -9.27422829381217,
+      "p50": -5.060361616603915,
+      "p90": -2.1950649898308363,
+      "min_val": -15.92074912227453,
+      "max_val": 1.2342624799905555
+    },
+    "valid_irr_count": 4676,
+    "invalid_irr_count": 324,
+    "prob_npv_positive_pct": 0.0,
+    "prob_irr_gt_wacc_pct": 0.0,
+    "samples_csv_path": "data/processed/phase4_montecarlo_samples.csv"
+  },
+  "montecarlo_autoconsumo": {
+    "layout_id": "B2_TRACKER",
+    "commercial_scenario": "AUTOCONSUMO_LOCAL",
+    "n_iterations": 5000,
+    "seed": 42,
+    "energy_sigma_used_pct": 4.266368933717558,
+    "price_sigma_pct": 15.0,
+    "npv_stats": {
+      "mean": 141684.61328905038,
+      "std": 69662.78116215327,
+      "p10": 52586.57735807825,
+      "p50": 140532.8542368794,
+      "p90": 231365.1941428549,
+      "min_val": -160569.30440824677,
+      "max_val": 397077.09103896644
+    },
+    "lcoe_stats": {
+      "mean": 94.43707130050747,
+      "std": 6.20924539419096,
+      "p10": 86.66044837824552,
+      "p50": 94.38578633828163,
+      "p90": 102.37122385197961,
+      "min_val": 72.55927777681481,
+      "max_val": 123.04977570495039
+    },
+    "irr_stats": {
+      "mean": 12.997352077389625,
+      "std": 2.637230505577847,
+      "p10": 9.636899622872436,
+      "p50": 12.998174993188162,
+      "p90": 16.35452550363195,
+      "min_val": -0.862100991305598,
+      "max_val": 22.964838529251363
+    },
+    "valid_irr_count": 5000,
+    "invalid_irr_count": 0,
+    "prob_npv_positive_pct": 98.14,
+    "prob_irr_gt_wacc_pct": 98.14,
+    "samples_csv_path": "data/processed/phase4_montecarlo_samples.csv"
+  },
+  "samples_csv_path": "data/processed/phase4_montecarlo_samples.csv"
+}

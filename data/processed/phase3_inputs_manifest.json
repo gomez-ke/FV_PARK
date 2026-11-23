@@ -1,0 +1,72 @@
+{
+  "phase": "SPEC-03-simulacion-pvlib",
+  "cadastral_reference_20": "12114A002001050000QP",
+  "generated_at_utc": "2026-11-23T08:59:47.209212+00:00",
+  "total_artifacts": 8,
+  "artifacts": [
+    {
+      "artifact_key": "pvgis_tmy_8760h",
+      "role": "INPUT_PHASE2_RAW",
+      "file_path": "data/raw/phase2/pvgis/pvgis_tmy_8760h.json",
+      "sha256": "9380ca4e10545d7c1bb0873e579662d7bd7f7b180c7daf377b25170a8037c16c",
+      "size_bytes": 1265912,
+      "verified_at_utc": "2026-11-23T08:59:47.209212+00:00"
+    },
+    {
+      "artifact_key": "pvgis_printhorizon",
+      "role": "INPUT_PHASE2_RAW",
+      "file_path": "data/raw/phase2/pvgis/pvgis_printhorizon.json",
+      "sha256": "7abdc8e9ffb7b00a4b91c621a44272ac96c8b7c19c41d151feb27cb37fbf8fb2",
+      "size_bytes": 5835,
+      "verified_at_utc": "2026-11-23T08:59:47.209212+00:00"
+    },
+    {
+      "artifact_key": "phase2_layout_comparison",
+      "role": "INPUT_PHASE2_PROCESSED",
+      "file_path": "data/processed/phase2_layout_comparison.json",
+      "sha256": "06c675c297c1f1aeb486e8fa04a37e0b666d6a5add61bfbc0649d449a8759c8a",
+      "size_bytes": 5095,
+      "verified_at_utc": "2026-11-23T08:59:47.209212+00:00"
+    },
+    {
+      "artifact_key": "phase2_pvgis_resource",
+      "role": "INPUT_PHASE2_PROCESSED",
+      "file_path": "data/processed/phase2_pvgis_resource.json",
+      "sha256": "218c0488779c8d293a2f97e0f24b71c18fb050dbca013dc8f792e97cf1c19788",
+      "size_bytes": 14168,
+      "verified_at_utc": "2026-11-23T08:59:47.209212+00:00"
+    },
+    {
+      "artifact_key": "phase2_summary",
+      "role": "INPUT_PHASE2_PROCESSED",
+      "file_path": "data/processed/phase2_summary.json",
+      "sha256": "6f89c913f38ba3114543e8813bf1d6ee0553426e6d70a75c4127b41d1d1b806f",
+      "size_bytes": 76775,
+      "verified_at_utc": "2026-11-23T08:59:47.209212+00:00"
+    },
+    {
+      "artifact_key": "project_params_yaml",
+      "role": "INPUT_CONFIG",
+      "file_path": "config/project_params.yaml",
+      "sha256": "03707e7127cb1cf8cc4a9b00e6933a0ee1637290f514eb79130bef5833702608",
+      "size_bytes": 5736,
+      "verified_at_utc": "2026-11-23T08:59:47.209212+00:00"
+    },
+    {
+      "artifact_key": "phase3_hourly_b2_fixed",
+      "role": "OUTPUT_HOURLY_CSV",
+      "file_path": "data/processed/phase3_hourly_b2_fixed.csv",
+      "sha256": "6afebfda673318180acc8d48c83dfdfed47e2d6de7e29ad9c49f646a4bc48214",
+      "size_bytes": 2960954,
+      "verified_at_utc": "2026-11-23T08:59:47.209212+00:00"
+    },
+    {
+      "artifact_key": "phase3_hourly_b2_tracker",
+      "role": "OUTPUT_HOURLY_CSV",
+      "file_path": "data/processed/phase3_hourly_b2_tracker.csv",
+      "sha256": "e57dac2a7dcc5a6568f7ba04ef089f33fde4c6c9342cccb0160db87f37b89b6e",
+      "size_bytes": 3074557,
+      "verified_at_utc": "2026-11-23T08:59:47.209212+00:00"
+    }
+  ]
+}

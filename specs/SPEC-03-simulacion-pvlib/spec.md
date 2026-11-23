@@ -2,7 +2,7 @@
 
 - **ID:** `SPEC-03-simulacion-pvlib`
 - **Fase:** 3 — Simulación Física Horaria (`pvlib`), Árbol de Pérdidas y `PR` (IEC 61724), Proyección de Degradación a `30` Años, Excedencia Probabilística `P50/P75/P90/P99`, Validación Cruzada `PVGIS`, Gate 3 e Informe Didáctico
-- **Estado:** Aprobada (Implementación TDD en curso)
+- **Estado:** Aprobada (Validación Final Fase 3)
 - **Referencia Catastral Objetivo:** `12114A002001050000QP` (Polígono `002`, Parcela `00105`, Paraje `LLANO`)
 - **Ubicación Verificada (Fases 0–2):** Municipio **Torás** (INE `12114`), Provincia **Castellón**, **Comunitat Valenciana** (`EPSG:25830` centroide `X=698112.93, Y=4424304.51`; `EPSG:4326` `Lat=39.945692, Lon=-0.68103`; altitud MDT05 `917,02 m` / DEM PVGIS `915,0 m`)
 - **Alcance de Escenarios (Decisión Vigente del Usuario):** Únicamente **`B2_FIXED`** y **`B2_TRACKER`** (envolvente `B2`, respetuosa con la mancha forestal `MFE25 ∪ MFE50`). El escenario **`B1`** (`B1_FIXED`, `B1_TRACKER`) está **descartado** por instrucción expresa del usuario y queda excluido de la simulación.

@@ -1197,3 +1197,455 @@ class Phase3Summary(BaseModel):
         if set(scenario_ids) != {"B2_FIXED", "B2_TRACKER"}:
             raise ValueError(f"scenarios debe contener exactamente B2_FIXED y B2_TRACKER; recibido {scenario_ids}.")
         return self
+
+
+# ---------------------------------------------------------------------------
+# Contratos de datos Pydantic v2 — Fase 4 (SPEC-04-modelo-financiero)
+# ---------------------------------------------------------------------------
+
+
+class CommercialScenarioId(str, Enum):
+    """Modalidad comercial evaluada en el modelo financiero de Fase 4 (RF-042)."""
+
+    PPA_10Y_MERCHANT_20Y = "PPA_10Y_MERCHANT_20Y"
+    MERCHANT_100 = "MERCHANT_100"
+    AUTOCONSUMO_LOCAL = "AUTOCONSUMO_LOCAL"
+
+
+class ExceedanceLevel(str, Enum):
+    """Nivel probabilístico de producción consumido desde Fase 3 (RF-042)."""
+
+    P50 = "P50"
+    P90 = "P90"
+
+
+class Phase4FileDigest(BaseModel):
+    """Registro de integridad SHA-256 de un archivo de entrada o salida de Fase 4 (RF-044)."""
+
+    artifact_key: str
+    role: str  # "INPUT_PHASE0_PROCESSED", "INPUT_PHASE2_PROCESSED", "INPUT_PHASE3_PROCESSED", "INPUT_CONFIG", "OUTPUT_CASHFLOW_CSV", "OUTPUT_MONTECARLO_CSV"
+    file_path: str
+    sha256: str = Field(..., min_length=64, max_length=64)
+    size_bytes: int = Field(..., ge=0)
+    verified_at_utc: str
+
+
+class MarketAssumptionRecord(BaseModel):
+    """Registro explícito de supuesto de mercado (Política assumption_market_benchmark, RF-040)."""
+
+    parameter_key: str
+    label: str
+    value: float
+    unit: str
+    classification: str = Field(
+        default="assumption_market_benchmark",
+        pattern=r"^assumption_market_benchmark$",
+    )
+    yaml_section: str = "financial_phase4"
+    rationale: str
+
+
+class Phase4VerifiedInputsSummary(BaseModel):
+    """Resumen de datos físicos, territoriales y energéticos verificados leídos de Fases 0–3 (RF-040)."""
+
+    cadastral_reference_20: str = Field(..., min_length=20, max_length=20)
+    municipality_name: str
+    province_name: str
+    autonomous_community: str
+    parcel_area_ha: float = Field(..., gt=0.0)
+    evacuation_mt_length_m: float = Field(..., ge=0.0)
+    evacuation_mt_target: str
+    evacuation_mt_crossed_layers_count: int = Field(..., ge=0)
+    lifetime_years: int = Field(..., ge=1)
+    wacc_nominal_pct: float = Field(..., ge=0.0)
+    ppa_duration_years: int = Field(..., ge=0)
+    ivpee_tax_rate_pct: float = Field(..., ge=0.0, le=100.0)
+    corporate_tax_rate_pct: float = Field(..., ge=0.0, le=100.0)
+    b2_fixed_power_kwp: float = Field(..., gt=0.0)
+    b2_fixed_power_kwac: float = Field(..., gt=0.0)
+    b2_fixed_year1_p50_mwh: float = Field(..., ge=0.0)
+    b2_fixed_year1_p90_mwh: float = Field(..., ge=0.0)
+    b2_fixed_lifetime_p50_mwh: float = Field(..., ge=0.0)
+    b2_fixed_lifetime_p90_mwh: float = Field(..., ge=0.0)
+    b2_fixed_sigma_lifetime_pct: float = Field(..., ge=0.0)
+    b2_tracker_power_kwp: float = Field(..., gt=0.0)
+    b2_tracker_power_kwac: float = Field(..., gt=0.0)
+    b2_tracker_year1_p50_mwh: float = Field(..., ge=0.0)
+    b2_tracker_year1_p90_mwh: float = Field(..., ge=0.0)
+    b2_tracker_lifetime_p50_mwh: float = Field(..., ge=0.0)
+    b2_tracker_lifetime_p90_mwh: float = Field(..., ge=0.0)
+    b2_tracker_sigma_lifetime_pct: float = Field(..., ge=0.0)
+
+
+class CapexBreakdown(BaseModel):
+    """Desglose completo de CAPEX Año 0 (€ y €/kWp) y reemplazo de inversores Año 15 (RF-041)."""
+
+    layout_id: str = Field(..., pattern=r"^B2_(FIXED|TRACKER)$")
+    commercial_scenario: CommercialScenarioId
+    power_kwp: float = Field(..., gt=0.0)
+    modules_eur: float = Field(..., ge=0.0)
+    inverters_eur: float = Field(..., ge=0.0)
+    structure_eur: float = Field(..., ge=0.0)
+    bos_civil_fencing_eur: float = Field(..., ge=0.0)
+    ct_transformer_eur: float = Field(..., ge=0.0)
+    direct_epc_plant_eur: float = Field(..., ge=0.0)
+    engineering_dev_eur: float = Field(..., ge=0.0)
+    evacuation_mt_line_eur: float = Field(..., ge=0.0)
+    evacuation_csm_eur: float = Field(..., ge=0.0)
+    self_consumption_connection_eur: float = Field(..., ge=0.0)
+    evacuation_total_eur: float = Field(..., ge=0.0)
+    contingency_eur: float = Field(..., ge=0.0)
+    icio_base_pem_eur: float = Field(..., ge=0.0)
+    icio_tax_eur: float = Field(..., ge=0.0)
+    total_capex_year0_eur: float = Field(..., gt=0.0)
+    total_capex_eur_per_kwp: float = Field(..., gt=0.0)
+    evacuation_share_of_capex_pct: float = Field(..., ge=0.0, le=100.0)
+    inverter_replacement_year: int = Field(..., ge=1)
+    inverter_replacement_real_eur: float = Field(..., ge=0.0)
+    inverter_replacement_nominal_eur: float = Field(..., ge=0.0)
+
+    @model_validator(mode="after")
+    def _check_capex_sums(self) -> "CapexBreakdown":
+        direct_sum = (
+            self.modules_eur
+            + self.inverters_eur
+            + self.structure_eur
+            + self.bos_civil_fencing_eur
+            + self.ct_transformer_eur
+        )
+        if abs(direct_sum - self.direct_epc_plant_eur) > 1e-2:
+            raise ValueError(
+                f"Descuadre direct_epc_plant_eur: suma={direct_sum:.4f} vs {self.direct_epc_plant_eur:.4f}"
+            )
+        evac_sum = (
+            self.evacuation_mt_line_eur
+            + self.evacuation_csm_eur
+            + self.self_consumption_connection_eur
+        )
+        if abs(evac_sum - self.evacuation_total_eur) > 1e-2:
+            raise ValueError(
+                f"Descuadre evacuation_total_eur: suma={evac_sum:.4f} vs {self.evacuation_total_eur:.4f}"
+            )
+        total_sum = (
+            self.direct_epc_plant_eur
+            + self.engineering_dev_eur
+            + self.evacuation_total_eur
+            + self.contingency_eur
+            + self.icio_tax_eur
+        )
+        if abs(total_sum - self.total_capex_year0_eur) > 1e-2:
+            raise ValueError(
+                f"Descuadre total_capex_year0_eur: suma={total_sum:.4f} vs {self.total_capex_year0_eur:.4f}"
+            )
+        expected_unit = self.total_capex_year0_eur / self.power_kwp
+        if abs(expected_unit - self.total_capex_eur_per_kwp) > 1e-2:
+            raise ValueError(
+                f"Descuadre total_capex_eur_per_kwp: esperado={expected_unit:.4f} vs {self.total_capex_eur_per_kwp:.4f}"
+            )
+        return self
+
+
+class OpexYear1Breakdown(BaseModel):
+    """Desglose del OPEX operativo en Año 1 base real (RF-041)."""
+
+    om_eur: float = Field(..., ge=0.0)
+    insurance_eur: float = Field(..., ge=0.0)
+    asset_mgmt_eur: float = Field(..., ge=0.0)
+    land_lease_eur: float = Field(..., ge=0.0)
+    ibi_bice_eur: float = Field(..., ge=0.0)
+    total_opex_year1_eur: float = Field(..., ge=0.0)
+    total_opex_year1_eur_per_kwp: float = Field(..., ge=0.0)
+
+    @model_validator(mode="after")
+    def _check_opex_sum(self) -> "OpexYear1Breakdown":
+        opex_sum = (
+            self.om_eur
+            + self.insurance_eur
+            + self.asset_mgmt_eur
+            + self.land_lease_eur
+            + self.ibi_bice_eur
+        )
+        if abs(opex_sum - self.total_opex_year1_eur) > 1e-2:
+            raise ValueError(
+                f"Descuadre total_opex_year1_eur: suma={opex_sum:.4f} vs {self.total_opex_year1_eur:.4f}"
+            )
+        return self
+
+
+class AnnualCashflowRow(BaseModel):
+    """Fila anual (años 0..30) de cuenta de resultados, fiscalidad y FCFF (RF-041, RF-042)."""
+
+    year: int = Field(..., ge=0)
+    energy_mwh: float = Field(..., ge=0.0)
+    effective_price_eur_per_mwh: float = Field(..., ge=0.0)
+    gross_revenue_eur: float = Field(..., ge=0.0)
+    revenue_self_consumed_eur: float = Field(..., ge=0.0)
+    revenue_surplus_eur: float = Field(..., ge=0.0)
+    ivpee_tax_eur: float = Field(..., ge=0.0)
+    opex_om_eur: float = Field(..., ge=0.0)
+    opex_insurance_eur: float = Field(..., ge=0.0)
+    opex_asset_mgmt_eur: float = Field(..., ge=0.0)
+    opex_land_lease_eur: float = Field(..., ge=0.0)
+    opex_ibi_bice_eur: float = Field(..., ge=0.0)
+    total_opex_eur: float = Field(..., ge=0.0)
+    ebitda_eur: float
+    depreciation_eur: float = Field(..., ge=0.0)
+    ebit_eur: float
+    bin_pool_start_eur: float = Field(..., ge=0.0)
+    bin_applied_eur: float = Field(..., ge=0.0)
+    bin_pool_end_eur: float = Field(..., ge=0.0)
+    taxable_income_eur: float = Field(..., ge=0.0)
+    corporate_tax_eur: float = Field(..., ge=0.0)
+    capex_year_eur: float = Field(..., ge=0.0)
+    fcf_eur: float
+    cumulative_fcf_eur: float
+    discount_factor: float = Field(..., gt=0.0, le=1.0)
+    discounted_fcf_eur: float
+    cumulative_discounted_fcf_eur: float
+
+
+class ScenarioFinancialResult(BaseModel):
+    """Resultado financiero consolidado a 30 años para una terna (layout, escenario, P50/P90) (RF-042)."""
+
+    scenario_key: str
+    layout_id: str = Field(..., pattern=r"^B2_(FIXED|TRACKER)$")
+    commercial_scenario: CommercialScenarioId
+    exceedance_level: ExceedanceLevel
+    power_kwp: float = Field(..., gt=0.0)
+    power_kwac: float = Field(..., gt=0.0)
+    wacc_nominal_pct: float = Field(..., ge=0.0)
+    total_energy_30yr_mwh: float = Field(..., ge=0.0)
+    discounted_energy_30yr_mwh: float = Field(..., ge=0.0)
+    capex: CapexBreakdown
+    opex_year1: OpexYear1Breakdown
+    total_revenue_30yr_eur: float = Field(..., ge=0.0)
+    total_ivpee_30yr_eur: float = Field(..., ge=0.0)
+    total_opex_30yr_eur: float = Field(..., ge=0.0)
+    total_corporate_tax_30yr_eur: float = Field(..., ge=0.0)
+    total_fcf_30yr_eur: float
+    lcoe_pre_tax_eur_per_mwh: Optional[float] = Field(default=None, ge=0.0)
+    lcoe_eur_per_mwh: Optional[float] = Field(default=None, ge=0.0)
+    npv_eur: float
+    irr_pct: Optional[float] = None
+    payback_simple_years: Optional[float] = Field(default=None, ge=0.0)
+    payback_discounted_years: Optional[float] = Field(default=None, ge=0.0)
+    profitability_index: Optional[float] = None
+    cashflow_csv_path: str
+
+    @model_validator(mode="after")
+    def _check_payback_ordering(self) -> "ScenarioFinancialResult":
+        if (
+            self.payback_simple_years is not None
+            and self.payback_discounted_years is not None
+            and self.payback_discounted_years < self.payback_simple_years - 1e-6
+        ):
+            raise ValueError(
+                f"Payback descontado ({self.payback_discounted_years}) no puede ser menor que "
+                f"Payback simple ({self.payback_simple_years}) con WACC >= 0."
+            )
+        return self
+
+
+class Phase4CashflowsIntermediate(BaseModel):
+    """JSON intermedio producido por T4.3 con las 12 evaluaciones financieras (RF-041, RF-042)."""
+
+    verified_inputs: Phase4VerifiedInputsSummary
+    scenarios: List[ScenarioFinancialResult] = Field(..., min_length=12, max_length=12)
+
+    @model_validator(mode="after")
+    def _enforce_exact_12_b2_scenarios(self) -> "Phase4CashflowsIntermediate":
+        expected = {
+            (lid, cs, ex)
+            for lid in ("B2_FIXED", "B2_TRACKER")
+            for cs in CommercialScenarioId
+            for ex in ExceedanceLevel
+        }
+        actual = {(s.layout_id, s.commercial_scenario, s.exceedance_level) for s in self.scenarios}
+        if actual != expected:
+            raise ValueError(
+                f"Se esperaban exactamente las 12 combinaciones B2 (2×3×2); recibidas {len(actual)}."
+            )
+        return self
+
+
+class TornadoSensitivityItem(BaseModel):
+    """Resultado univariante (±delta_pct) de una palanca del análisis Tornado (RF-043)."""
+
+    variable_key: str
+    variable_label: str
+    delta_pct: float = Field(..., gt=0.0)
+    base_npv_eur: float
+    npv_low_input_eur: float
+    npv_high_input_eur: float
+    min_npv_eur: float
+    max_npv_eur: float
+    swing_eur: float = Field(..., ge=0.0)
+
+
+class TornadoAnalysisResult(BaseModel):
+    """Análisis de sensibilidad Tornado sobre 6 palancas ordenado por swing descendente (RF-043)."""
+
+    layout_id: str = Field(..., pattern=r"^B2_(FIXED|TRACKER)$")
+    commercial_scenario: CommercialScenarioId
+    exceedance_level: ExceedanceLevel = ExceedanceLevel.P50
+    delta_pct: float = Field(..., gt=0.0)
+    base_npv_eur: float
+    items: List[TornadoSensitivityItem] = Field(..., min_length=6, max_length=6)
+
+    @model_validator(mode="after")
+    def _check_sorted_descending(self) -> "TornadoAnalysisResult":
+        swings = [item.swing_eur for item in self.items]
+        if any(swings[i] < swings[i + 1] - 1e-6 for i in range(len(swings) - 1)):
+            raise ValueError(f"Los ítems del Tornado deben ordenarse descendentemente por swing_eur: {swings}")
+        return self
+
+
+class DistributionStats(BaseModel):
+    """Estadísticos de distribución de una variable de salida de Monte Carlo (RF-043)."""
+
+    mean: float
+    std: float = Field(..., ge=0.0)
+    p10: float
+    p50: float
+    p90: float
+    min_val: float
+    max_val: float
+
+    @model_validator(mode="after")
+    def _check_quantile_order(self) -> "DistributionStats":
+        if not (self.min_val <= self.p10 + 1e-9 <= self.p50 + 2e-9 <= self.p90 + 3e-9 <= self.max_val + 4e-9):
+            raise ValueError(
+                f"Orden de cuantiles violado: min={self.min_val}, P10={self.p10}, "
+                f"P50={self.p50}, P90={self.p90}, max={self.max_val}."
+            )
+        return self
+
+
+class MonteCarloResult(BaseModel):
+    """Resultado estadístico de la simulación de Monte Carlo determinista (RF-043)."""
+
+    layout_id: str = Field(..., pattern=r"^B2_(FIXED|TRACKER)$")
+    commercial_scenario: CommercialScenarioId
+    n_iterations: int = Field(..., ge=100)
+    seed: int
+    energy_sigma_used_pct: float = Field(..., ge=0.0)
+    price_sigma_pct: float = Field(..., ge=0.0)
+    npv_stats: DistributionStats
+    lcoe_stats: DistributionStats
+    irr_stats: Optional[DistributionStats] = None
+    valid_irr_count: int = Field(..., ge=0)
+    invalid_irr_count: int = Field(..., ge=0)
+    prob_npv_positive_pct: float = Field(..., ge=0.0, le=100.0)
+    prob_irr_gt_wacc_pct: float = Field(..., ge=0.0, le=100.0)
+    samples_csv_path: str
+
+    @model_validator(mode="after")
+    def _check_irr_counts(self) -> "MonteCarloResult":
+        if self.valid_irr_count + self.invalid_irr_count != self.n_iterations:
+            raise ValueError(
+                f"valid_irr_count ({self.valid_irr_count}) + invalid_irr_count ({self.invalid_irr_count}) "
+                f"debe igualar n_iterations ({self.n_iterations})."
+            )
+        if self.valid_irr_count == 0 and self.irr_stats is not None:
+            raise ValueError("Si valid_irr_count == 0, irr_stats debe ser None.")
+        if self.valid_irr_count > 0 and self.irr_stats is None:
+            raise ValueError("Si valid_irr_count > 0, irr_stats no puede ser None.")
+        return self
+
+
+class Phase4RiskIntermediate(BaseModel):
+    """JSON intermedio producido por T4.4 con Tornado y Monte Carlo (RF-043)."""
+
+    tornado_ppa: TornadoAnalysisResult
+    tornado_autoconsumo: TornadoAnalysisResult
+    montecarlo_ppa: MonteCarloResult
+    montecarlo_autoconsumo: MonteCarloResult
+    samples_csv_path: str
+
+
+class LayoutEconomicComparisonItem(BaseModel):
+    """Comparativa económica directa B2_FIXED vs. B2_TRACKER por escenario comercial (RF-044)."""
+
+    commercial_scenario: CommercialScenarioId
+    exceedance_level: ExceedanceLevel
+    fixed_capex_eur: float = Field(..., gt=0.0)
+    tracker_capex_eur: float = Field(..., gt=0.0)
+    delta_capex_eur: float
+    fixed_lcoe_eur_per_mwh: Optional[float] = None
+    tracker_lcoe_eur_per_mwh: Optional[float] = None
+    delta_lcoe_eur_per_mwh: Optional[float] = None
+    fixed_npv_eur: float
+    tracker_npv_eur: float
+    delta_npv_eur: float
+    fixed_irr_pct: Optional[float] = None
+    tracker_irr_pct: Optional[float] = None
+    better_npv_layout_id: str = Field(..., pattern=r"^B2_(FIXED|TRACKER)$")
+
+
+class Gate4CriterionEvaluation(BaseModel):
+    """Evaluación individual de criterio económico-financiero en Gate 4 (RF-044)."""
+
+    criterion_name: str
+    verdict: GateVerdict
+    measured_value: str
+    threshold_reference: str
+    justification: str
+
+
+class Gate4Assessment(BaseModel):
+    """Matriz Gate 4 con doble veredicto obligatorio frente al bloqueo heredado de Fase 1 (RF-044)."""
+
+    inherited_phase1_verdict: GateVerdict
+    inherited_phase1_net_free_area_m2: float = Field(..., ge=0.0)
+    inherited_phase2_technical_verdict: GateVerdict
+    inherited_phase2_overall_verdict: GateVerdict
+    inherited_phase3_technical_verdict: GateVerdict
+    inherited_phase3_overall_verdict: GateVerdict
+    financial_phase4_verdict: GateVerdict
+    self_consumption_sensitivity_verdict: GateVerdict
+    overall_verdict: GateVerdict
+    reference_layout_id: str = Field(..., pattern=r"^B2_(FIXED|TRACKER)$")
+    reference_commercial_scenario: CommercialScenarioId = CommercialScenarioId.PPA_10Y_MERCHANT_20Y
+    criteria: List[Gate4CriterionEvaluation] = Field(..., min_length=5, max_length=5)
+    self_consumption_criteria: List[Gate4CriterionEvaluation] = Field(..., min_length=5, max_length=5)
+    strategic_recommendations: List[str] = Field(default_factory=list)
+    summary_explanation: str
+
+
+class Phase4Summary(BaseModel):
+    """Contrato raíz exportado a data/processed/phase4_summary.json (RF-044, RF-045)."""
+
+    phase: str = "SPEC-04-modelo-financiero"
+    cadastral_reference_20: str = Field(..., min_length=20, max_length=20)
+    evaluated_layout_ids: List[str] = Field(..., min_length=2, max_length=2)
+    discarded_layout_ids: List[str] = Field(..., min_length=2, max_length=2)
+    discarded_scenarios_note: str
+    verified_inputs: Phase4VerifiedInputsSummary
+    market_assumptions: List[MarketAssumptionRecord] = Field(..., min_length=30)
+    scenarios: List[ScenarioFinancialResult] = Field(..., min_length=12, max_length=12)
+    layout_comparisons: List[LayoutEconomicComparisonItem] = Field(..., min_length=6, max_length=6)
+    tornado_ppa: TornadoAnalysisResult
+    tornado_autoconsumo: TornadoAnalysisResult
+    montecarlo_ppa: MonteCarloResult
+    montecarlo_autoconsumo: MonteCarloResult
+    gate4: Gate4Assessment
+    inputs_manifest_path: str
+    figure_paths: List[str] = Field(..., min_length=4, max_length=4)
+    didactic_report_md_path: str
+
+    @model_validator(mode="after")
+    def _enforce_only_b2_scenarios_phase4(self) -> "Phase4Summary":
+        if set(self.evaluated_layout_ids) != {"B2_FIXED", "B2_TRACKER"}:
+            raise ValueError(
+                f"Fase 4 solo puede evaluar B2_FIXED y B2_TRACKER; recibido {self.evaluated_layout_ids}."
+            )
+        if set(self.discarded_layout_ids) != {"B1_FIXED", "B1_TRACKER"}:
+            raise ValueError(
+                f"discarded_layout_ids debe registrar exactamente B1_FIXED y B1_TRACKER; "
+                f"recibido {self.discarded_layout_ids}."
+            )
+        if any(lid.startswith("B1") for lid in self.evaluated_layout_ids):
+            raise ValueError("Escenario B1 descartado por el usuario; prohibido en evaluated_layout_ids.")
+        if any(s.layout_id.startswith("B1") for s in self.scenarios):
+            raise ValueError("Escenario B1 descartado por el usuario; prohibido en scenarios.")
+        return self

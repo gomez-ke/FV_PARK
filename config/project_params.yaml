@@ -125,3 +125,72 @@ simulation_phase3:
     max_clipping_cond_pct: 6.0
     max_sigma_total_go_pct: 7.0
     max_sigma_total_cond_pct: 10.0
+
+financial_phase4:
+  allowed_layout_ids:
+    - "B2_FIXED"
+    - "B2_TRACKER"
+  discarded_layout_ids:
+    - "B1_FIXED"
+    - "B1_TRACKER"
+  capex:
+    modules_eur_per_kwp: 220.0
+    inverters_eur_per_kwp: 95.0
+    structure_fixed_eur_per_kwp: 115.0
+    structure_tracker_eur_per_kwp: 205.0
+    bos_civil_fencing_eur_per_kwp: 195.0
+    ct_transformer_fixed_eur: 32000.0
+    engineering_dev_pct_of_epc: 6.0
+    contingency_pct_of_capex: 5.0
+    mt_line_eur_per_m: 55.0
+    csm_metering_center_eur: 30000.0
+    self_consumption_connection_eur: 12000.0
+    icio_tax_rate: 0.04
+    icio_pem_eligible_share: 0.75
+    inverter_replacement_year: 15
+    inverter_replacement_eur_per_kwp: 70.0
+  opex:
+    inflation_pct: 2.0
+    om_fixed_eur_per_kwp_yr: 18.0
+    om_tracker_eur_per_kwp_yr: 24.0
+    insurance_eur_per_kwp_yr: 6.0
+    asset_mgmt_market_rep_eur_yr: 1800.0
+    self_consumption_mgmt_eur_yr: 600.0
+    land_lease_eur_per_ha_yr: 0.0  # Promotor oficial = familiar propietario del terreno
+    land_lease_min_eur_yr: 0.0     # Promotor oficial = familiar propietario del terreno
+    ibi_bice_eur_per_kwp_yr: 4.5
+  tax:
+    depreciation_years: 20
+    bin_offset_limit_pct: 70.0
+    bin_min_offset_eur: 1000000.0
+    apply_ivpee_on_surplus: true
+  prices:
+    ppa_price_eur_per_mwh: 48.0
+    ppa_escalation_pct: 0.0
+    merchant_price_eur_per_mwh: 42.0
+    merchant_escalation_pct: 1.5
+    self_consumption_tariff_eur_per_mwh: 115.0
+    self_consumption_surplus_eur_per_mwh: 35.0
+    self_consumption_ratio: 0.85
+  sensitivity_delta_pct: 20.0
+  monte_carlo:
+    n_iterations: 5000
+    seed: 42
+    price_sigma_pct: 15.0
+    capex_min_mult: 0.90
+    capex_mode_mult: 1.00
+    capex_max_mult: 1.20
+    opex_min_mult: 0.90
+    opex_mode_mult: 1.00
+    opex_max_mult: 1.15
+  gate4_thresholds:
+    min_npv_go_eur: 0.0
+    min_npv_cond_pct_of_capex: -15.0
+    min_irr_spread_go_pp: 1.5
+    min_irr_spread_cond_pp: 0.0
+    max_lcoe_to_price_ratio_go: 1.00
+    max_lcoe_to_price_ratio_cond: 1.25
+    max_discounted_payback_go_years: 15.0
+    max_discounted_payback_cond_years: 22.0
+    min_mc_prob_npv_positive_go_pct: 75.0
+    min_mc_prob_npv_positive_cond_pct: 40.0
