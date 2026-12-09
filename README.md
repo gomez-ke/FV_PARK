@@ -11,12 +11,15 @@ The study evaluates the technical, environmental, regulatory, energy-yield, and 
 - **[Executive Feasibility Report (English, PDF)](reports/Executive_Feasibility_Report_FV_DANI_EN.pdf)**
 - **[Informe Ejecutivo de Viabilidad (Español, PDF)](reports/Informe_Ejecutivo_Viabilidad_FV_DANI.pdf)**
 
-Detailed phase-by-phase technical reports (in Spanish) are also available in [`reports/`](reports/):
-- [Phase 0 — Cadastral & Topographic Screening](reports/00_informe_fase0.md)
-- [Phase 1 — Urban Planning & Environmental Screening](reports/01_informe_fase1.md)
-- [Phase 2 — Grid Evacuation, Solar Resource & Layout](reports/02_informe_fase2.md)
-- [Phase 3 — Hourly PV Simulation (`pvlib`) & Uncertainty](reports/03_informe_fase3.md)
-- [Phase 4 — 30-Year Financial Model & Monte Carlo Risk Analysis](reports/04_informe_fase4.md)
+Detailed phase-by-phase technical reports are available in both **English** and **Spanish** in [`reports/`](reports/):
+
+| Phase | Scope | English Report | Spanish Report |
+| :--- | :--- | :--- | :--- |
+| **Phase 0** | Cadastral & Topographic Screening | [00_report_phase0_en.md](reports/00_report_phase0_en.md) | [00_informe_fase0.md](reports/00_informe_fase0.md) |
+| **Phase 1** | Urban Planning & Environmental Screening | [01_report_phase1_en.md](reports/01_report_phase1_en.md) | [01_informe_fase1.md](reports/01_informe_fase1.md) |
+| **Phase 2** | Grid Evacuation, Solar Resource & Layout | [02_report_phase2_en.md](reports/02_report_phase2_en.md) | [02_informe_fase2.md](reports/02_informe_fase2.md) |
+| **Phase 3** | Hourly PV Simulation (`pvlib`) & Uncertainty | [03_report_phase3_en.md](reports/03_report_phase3_en.md) | [03_informe_fase3.md](reports/03_informe_fase3.md) |
+| **Phase 4** | 30-Year Financial Model & Monte Carlo Risk Analysis | [04_report_phase4_en.md](reports/04_report_phase4_en.md) | [04_informe_fase4.md](reports/04_informe_fase4.md) |
 
 ---
 
@@ -75,7 +78,8 @@ Interactive HTML maps (generated with Folium) are available in [`reports/maps/`]
 ├── reports/
 │   ├── figures/             # Phase 3 & Phase 4 engineering and financial charts (PNG)
 │   ├── maps/                # Interactive Folium maps (HTML)
-│   ├── 00..04_informe_*.md  # Phase-by-phase technical reports
+│   ├── 00..04_report_*_en.md # Phase-by-phase technical reports (English)
+│   ├── 00..04_informe_*.md   # Phase-by-phase technical reports (Spanish)
 │   └── *.pdf                # Executive Feasibility Reports (EN & ES)
 ├── specs/                   # SDD specifications (SPEC-00 through SPEC-04)
 ├── src/fv_dani/
